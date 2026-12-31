@@ -56,7 +56,14 @@ def check_page(p, w, h):
     assert p.locator('#contents .jump').count()==18
     assert p.locator('.timeline li').count()==8
     assert p.locator('#story figure canvas').count()==15
-    assert p.locator('meta[property="og:image"]').get_attribute('content').endswith('assets/share.jpg')
+    headline=p.locator('#question').text_content()
+    assert p.title().startswith(headline)
+    assert p.locator('meta[property="og:title"]').get_attribute('content')==headline
+    assert p.locator('meta[name="twitter:title"]').get_attribute('content')==headline
+    preview=p.locator('meta[property="og:image"]').get_attribute('content')
+    assert urlparse(preview).path.endswith('assets/share.jpg')
+    assert preview.endswith(p.locator('#sharing img').get_attribute('src'))
+    assert p.locator('#sharing img').get_attribute('alt')==headline
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),w
     assert p.evaluate('document.documentElement.scrollHeight > innerHeight*8')
     click('.brand')
