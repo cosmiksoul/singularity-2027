@@ -146,28 +146,32 @@ export function evidenceCharts(ctx,data) {
 
   function errors(t){
     const span=W/3, base=bottom
-    const width=span*.225, scale=(base-5.3*f)/500
+    const width=span*.18, scale=(base-5.3*f)/500
     const colors=[violet,blue,peach]
-    text('Судебные решения  ·  январь — сентябрь',0,f,ink,f,'left',470,W-1)
+    text('Судебные решения по кварталам',0,f,ink,f,'left',470,W-1)
     for(let i=0;i<3;i++){
-      const group=data.rulings.slice(3+i*4,6+i*4).map(p=>p[1])
+      const group=data.rulings.slice(3+i*4,7+i*4).map(p=>p[1])
       const total=group.reduce((a,b)=>a+b)
       const mid=(i+.5)*span
       const color=colors[i]
       const max=Math.max(...group)
-      for(let j=0;j<3;j++){
-        const left=mid+(j-1)*width*1.14-width/2
+      for(let j=0;j<4;j++){
+        const left=mid+(j-1.5)*width*1.14-width/2
         const rise=smooth((t-1.1*i-.3*j)/1.5)
         const height=scale*group[j]*rise
-        c.fillStyle=color+'73';c.fillRect(left,base-height,width,height)
+        if(i===2 && j===3){
+          if(height>0)path([[left,base],[left,base-height],[left+width,base-height],[left+width,base]],color,1.4,[3,3])
+        }else{
+          c.fillStyle=color+'73';c.fillRect(left,base-height,width,height)
+        }
         if(rise>0)path([[left,base-height],[left+width,base-height]],color,2)
       }
-      opacity((t-1.1*i-1.7)*1.6,()=>text(num(total,0),mid,base-max*scale-1.4*f,color,f*1.62,'center',550))
+      opacity((t-1.1*i-1.7)*1.6,()=>text(num(total,0)+(i===2?'*':''),mid,base-max*scale-1.4*f,color,f*1.62,'center',550))
       text(String(i+2024),mid,foot,muted,f,'center')
     }
     path([[0,base],[W,base]],grid)
     if(!compact){
-      text('I, II и III кварталы',0,f*2.7,muted,small)
+      text('* IV квартал 2026 года ещё неполный',0,f*2.7,muted,small)
     }
   }
 

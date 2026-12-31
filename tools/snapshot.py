@@ -1,4 +1,4 @@
-"""Build the frozen 2026 data from local copies of the three public sources.
+"""Build the frozen 2026 data from local copies of the public sources.
 
 python tools/snapshot.py .local
 Source URLs, dates and units in research/acceleration.md.
@@ -88,12 +88,25 @@ def capacity():
                                 ('itGW', 'Current power (MW)', 1000)]:
         check = sum(float(s[column] or 0) for s in sites) / unit
         assert math.isclose(result[15][field], check, abs_tol=.000001)
+    by_country = {}
+    for site in sites:
+        country = site['Country']
+        by_country[country] = by_country.get(country, 0) + float(site['Current H100 equivalents'] or 0)
+    result[15]['millionsByCountry'] = {
+        name: round(amt / 1e6, 6) for name, amt in sorted(by_country.items()) if amt > 0
+    }
     return result
 
 
 page = (INPUT / 'index-data.html').read_text(encoding='utf-8')
-gallery = json.JSONDecoder().raw_decode(page.rsplit('finishGallery(', 1)[1])[0]
-dates, counts = gallery['pilot_rulings']['data']
-assert dates[-1] == '2026-07' and len(dates) == len(counts) == 14
+court_page = (INPUT / 'courts.html').read_text(encoding='utf-8')
+court_data = decode(court_page, '<script id="graphData" type="application/json">')
+timeline = court_data['timeline']
+dates = [f'{year}-{quarter * 3 - 2:02d}' for year in range(2023, 2027)
+         for quarter in range(1, 5) if (year, quarter) >= (2023, 2)]
+assert timeline['labels'] == [f'Q{int(d[-2:]) // 3 + 1} {d[:4]}' for d in dates]
+counts = timeline['decision_per_quarter']
+assert len(dates) == len(counts) == 15
+assert sum(counts) == court_data['n_total'] == 2478
 data = dict(index=composite(page), capacity=capacity(), rulings=list(zip(dates, counts)))
 OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')

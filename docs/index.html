@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08090e">
   <title>Мы уже в точке сингулярности? — Горизонт 2027</title>
-  <meta name="description" content="От задачи Эрдёша до взлома во время испытаний. Что показали 40 индикаторов Singularity Index и на что я ставлю в 2027 году.">
+  <meta name="description" content="Итоги 2026 года. Как ИИ помог математикам и собственным разработчикам, что показывает Singularity Index и какие пять прогнозов проверим через год.">
   <link rel="canonical" href="https://cosmiksoul.github.io/singularity-2027/">
   <meta property="og:url" content="https://cosmiksoul.github.io/singularity-2027/">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Мы уже в точке сингулярности?">
-  <meta property="og:description" content="От задачи Эрдёша до взлома во время испытаний. Что показали 40 индикаторов Singularity Index и на что я ставлю в 2027 году.">
+  <meta property="og:description" content="Итоги 2026 года. Как ИИ помог математикам и собственным разработчикам, что показывает Singularity Index и какие пять прогнозов проверим через год.">
   <meta property="og:image" content="https://cosmiksoul.github.io/singularity-2027/assets/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Горизонт 2027. Мы уже в точке сингулярности? Светящийся диск вокруг чёрной дыры.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Мы уже в точке сингулярности?">
-  <meta name="twitter:description" content="От задачи Эрдёша до взлома во время испытаний. Что показали 40 индикаторов Singularity Index и на что я ставлю в 2027 году.">
+  <meta name="twitter:description" content="Итоги 2026 года. Как ИИ помог математикам и собственным разработчикам, что показывает Singularity Index и какие пять прогнозов проверим через год.">
   <meta name="twitter:image" content="https://cosmiksoul.github.io/singularity-2027/assets/share.jpg">
   <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
   <link rel="preload" href="assets/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,19 +26,28 @@
   <link rel="stylesheet" href="site.css">
   <script type="module" src="story.mjs"></script>
 </head>
-<body data-chapter="0">
+<body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.9a1.4 1.4 0 0 1 2.1-1.2l12 7.1a1.4 1.4 0 0 1 0 2.4l-12 7.1a1.4 1.4 0 0 1-2.1-1.2Z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5v14Q8 17 12 20q4-3 10-1.5v-14Q16 3 12 6v14"/></symbol>
     <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H4a1 1 0 0 0-1 1v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a1 1 0 0 0-1-1h-1"/></symbol>
-    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
     <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
     <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4M7 11 4 14a4.25 4.25 0 0 0 6 6l3-3m4-4 3-3a4.25 4.25 0 0 0-6-6l-3 3"/></symbol>
   </svg>
-  <div class="sky" aria-hidden="true">
+    <header>
+      <a href="#cover" class="brand" aria-label="Горизонт 2027. В начало">
+        <img src="assets/orbit.svg" alt="" width="44" height="44"><span>Горизонт <b>2027</b></span>
+      </a>
+      <div class="actions">
+        <button id="chapters" aria-controls="ledger" aria-haspopup="dialog" aria-label="Содержание статьи"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h14M3 19h10"/></svg><span>Содержание</span></button>
+        <button class="info" aria-label="Источники и методика" data-method="top"><svg><use href="#book"/></svg><span>Источники</span></button>
+        <button class="share circle" aria-label="Поделиться" title="Поделиться"><svg><use href="#share"/></svg></button>
+      </div>
+    <div id="reading"><i></i></div>
+  </header>
+  <main>
+    <section id="cover" aria-labelledby="question">
+      <div class="sky" aria-hidden="true">
     <canvas id="stars"></canvas>
     <div id="object">
       <img src="assets/disk.webp" alt="" fetchpriority="high" width="3456" height="2304">
@@ -46,236 +55,317 @@
     </div>
     <div class="shade"></div>
   </div>
-  <div id="film">
-    <header>
-      <a href="./" class="brand" aria-label="Горизонт 2027. В начало">
-        <img src="assets/orbit.svg" alt="" width="44" height="44"><span>Горизонт <b>2027</b></span>
-      </a>
-      <div class="actions">
-        <button id="chapters" aria-controls="ledger" aria-haspopup="dialog" aria-label="Все главы и счёт гонки"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h14M3 19h10"/></svg><span>Главы</span><span id="position">01 / 16</span></button>
-        <button class="info" aria-label="Источники и методика" data-method="top"><svg><use href="#book"/></svg><span>Источники</span></button>
-        <button class="share circle" aria-label="Поделиться" title="Поделиться"><svg><use href="#share"/></svg></button>
+      <div class="intro">
+        <p class="eyebrow">Итоги 2026 года <span>·</span> Прогноз на 2027-й</p>
+        <h1 id="question">Что мы уже<br>доверили ИИ?</h1>
+        <p>В&nbsp;мае вышла статья о&nbsp;том, как удалось опровергнуть <span class="footnote"><button type="button" class="noteref" aria-haspopup="dialog" aria-controls="erdos" aria-label="Гипотезу Эрдёша. Открыть сноску 1">гипотезу Эрдёша<sup>1</sup></button>.</span> На&nbsp;первой странице стоят имена девяти математиков. Они проверили и&nbsp;объяснили решение, а&nbsp;нашла его модель OpenAI.</p>
+        <p>Давайте подведём итоги 2026&nbsp;года и&nbsp;попробуем понять, что изменится в&nbsp;2027-м.</p>
+        <div class="hero-links">
+          <a class="primary" id="start" href="#year"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>Читать статью<span id="length">20 мин</span></a>
+        </div>
       </div>
-    </header>
-    <main>
-      <section id="cover" class="scene active" aria-labelledby="question">
-        <div class="intro">
-          <h1 id="question">Мы уже в точке<br>сингулярности?</h1>
-          <p>В&nbsp;2026&nbsp;году ИИ опроверг гипотезу Эрдёша, вышел за&nbsp;пределы испытательной среды и&nbsp;помог создать следующее поколение ИИ. Что нас ждёт в&nbsp;2027-м?</p>
-          <button class="primary" id="start"><svg><use href="#play"/></svg>Смотреть<span id="length">03:51</span></button>
-        </div>
-      </section>
-      <section id="pulse" class="scene" aria-labelledby="pulseTitle" hidden>
-        <div class="copy">
-          <h2 id="pulseTitle">А&nbsp;если она уже началась?</h2>
-          <p>Для Уилла Депью сингулярность началась задолго до&nbsp;ChatGPT. Люди веками передавали машинам работу мышц. Теперь очередь дошла до&nbsp;самой способности изобретать.</p>
-          <p>Депью собрал 40&nbsp;показателей в&nbsp;Singularity Index. С&nbsp;2000-го до&nbsp;выхода ChatGPT индекс прибавил <strong>16&nbsp;пунктов</strong>. Только за&nbsp;последний год&nbsp;— ещё <strong class="accent">26</strong>.</p>
-          <button class="source" data-method="indexSource">Из чего складывается индекс</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Singularity Index. Январь 2000 года — 100, ноябрь 2022-го — 115,68, ноябрь 2025-го — 131,77, ноябрь 2026-го — 157,94."></canvas>
-          <figcaption>Январь 2000-го&nbsp;— ноябрь 2026-го. Оранжевая линия&nbsp;— индекс в&nbsp;пунктах. У&nbsp;фоновых линий свои шкалы.</figcaption>
-        </figure>
-      </section>
-      <section id="basket" class="scene" aria-labelledby="basketTitle" hidden>
-        <div class="copy">
-          <h2 id="basketTitle">Откуда такой изгиб?</h2>
-          <p>Почти треть годового роста дали результаты ИИ на&nbsp;тестах. А&nbsp;в&nbsp;2022-м многих из&nbsp;этих тестов ещё не&nbsp;было. Что останется, если убрать все новые показатели?</p>
-          <p>Мы&nbsp;нашли 19&nbsp;показателей, которые можно сравнивать все четыре года. Даже у&nbsp;них годовой прирост подскочил <strong>с&nbsp;8,0 до&nbsp;13,7%</strong>. Вклад в&nbsp;рост увеличился у&nbsp;15 из&nbsp;19.</p>
-          <button class="source" data-method="panelSource">Пересчитать индекс самостоятельно</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Рост за год к ноябрю с 2023 по 2026 год. Исходный индекс 1,6, 3,7, 8,1 и 19,9 процента. Постоянные 19 с равными весами 1,6, 5,0, 8,0 и 13,7 процента."></canvas>
-          <figcaption>Ноябрь к&nbsp;ноябрю. В&nbsp;нашем пересчёте каждый из&nbsp;19&nbsp;показателей получил одинаковый вес.</figcaption>
-        </figure>
-      </section>
-      <section id="compute" class="scene" aria-labelledby="computeTitle" hidden>
-        <div class="copy">
-          <h2 id="computeTitle">Сколько нужно чипов?</h2>
-          <p>Представьте, что&nbsp;всю технику в&nbsp;крупных дата-центрах из&nbsp;базы Epoch AI заменили одинаковыми чипами NVIDIA H100. В&nbsp;конце 2024-го понадобилось бы&nbsp;1,2&nbsp;млн штук. Год спустя&nbsp;— 6,2&nbsp;млн. Сейчас&nbsp;— <strong class="accent">19,7&nbsp;млн</strong>.</p>
-          <p>За два года вычислительная мощность выросла <strong>в&nbsp;16&nbsp;раз</strong>. Электрическая мощность оборудования за&nbsp;это время выросла почти в&nbsp;девять раз, до&nbsp;18&nbsp;гигаватт.</p>
-          <button class="source" data-method="powerSource">Хватит ли&nbsp;электричества</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Вычислительная мощность в миллионах эквивалентов H100, конец 2023 года 0,18, 2024-го 1,21, 2025-го 6,21, 2026-го 19,70. По планам к концу 2027-го 39,18."></canvas>
-          <figcaption>В&nbsp;базе Epoch AI 102&nbsp;площадки. Контуром показано, что&nbsp;добавится, если все проекты уложатся в&nbsp;срок.</figcaption>
-        </figure>
-      </section>
-      <section id="scale" class="scene" aria-labelledby="capitalTitle" hidden>
-        <div class="copy">
-          <h2 id="capitalTitle">Что за&nbsp;год выросло вдвое</h2>
-          <p>Серверы для ИИ — одна из&nbsp;крупных статей расходов Alphabet, материнской компании Google. Всего в&nbsp;здания и&nbsp;оборудование она вложила за&nbsp;III&nbsp;квартал <strong>51&nbsp;млрд долларов</strong> против 24&nbsp;млрд годом ранее.</p>
-          <p>На&nbsp;GitHub программисты почти вдвое чаще публиковали изменения в&nbsp;открытых проектах. Стало&nbsp;ли вдвое больше полезной работы?</p>
-          <button class="source" data-method="capital">Что считают Alphabet и&nbsp;GitHub</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Капитальные затраты Alphabet за III квартал выросли на 114% к прошлому году. Во II квартале на GitHub было 408 миллионов публичных отправок кода, рост на 95%."></canvas>
-          <figcaption>За&nbsp;одну отправку кода можно исправить опечатку, а&nbsp;можно добавить целую функцию.</figcaption>
-        </figure>
-      </section>
-      <section id="task" class="scene" aria-labelledby="taskTitle" hidden>
-        <div class="copy">
-          <h2 id="taskTitle">Как удержать робота на&nbsp;трассе?</h2>
-          <p>У&nbsp;робота проскальзывают колёса. В&nbsp;одном из&nbsp;заданий METR нужно исправить код, чтобы робот быстро проходил повороты и&nbsp;не&nbsp;сбивался с&nbsp;пути. У&nbsp;программиста, по&nbsp;оценке METR, на&nbsp;это ушло&nbsp;бы <strong>30&nbsp;часов</strong>.</p>
-          <p>А&nbsp;что показал весь тест? С&nbsp;задачами на&nbsp;<strong>17&nbsp;часов</strong> работы человека ИИ справился&nbsp;бы сам примерно в&nbsp;половине случаев. С&nbsp;трёхчасовыми&nbsp;— <strong class="accent">в&nbsp;четырёх из&nbsp;пяти</strong>.</p>
-          <button class="source" data-method="metr">Какие ещё задачи давали ИИ</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="У Claude Mythos Preview ранней версии порогу успеха 50% соответствует задача на 17 часов 25 минут работы эксперта, а порогу 80% — на 3 часа 6 минут."></canvas>
-          <figcaption>Последние точки — Claude Mythos Preview, апрель 2026&nbsp;года. Оценки выше 16&nbsp;часов ненадёжны.</figcaption>
-        </figure>
-      </section>
-      <section id="math" class="scene" aria-labelledby="mathTitle" hidden>
-        <div class="copy">
-          <h2 id="mathTitle">Задача длиной в&nbsp;80&nbsp;лет</h2>
-          <p>Отметьте четыре точки. Сколько пар окажется ровно в&nbsp;одном шаге друг от&nbsp;друга? У&nbsp;квадрата со&nbsp;стороной в&nbsp;один шаг таких пар четыре. Сдвинем две вершины, сохранив длины сторон. Получится <strong class="accent">пять</strong>.</p>
-          <p>В&nbsp;1946-м Пал Эрдёш задал этот вопрос для&nbsp;любого числа точек. В&nbsp;мае 2026-го модель OpenAI опровергла его гипотезу о&nbsp;росте числа пар. Девять математиков опубликовали проверку.</p>
-          <button class="source" data-method="mathSource">Ещё одно доказательство и&nbsp;роль людей</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Квадрат превращается в два равносторонних треугольника. В ромбе длина короткой диагонали совпадает с длиной стороны."></canvas>
-          <figcaption>Четыре точки помогают понять вопрос. В&nbsp;доказательстве число точек можно наращивать без ограничения.</figcaption>
-        </figure>
-      </section>
-      <section id="errors" class="scene" aria-labelledby="errorsTitle" hidden>
-        <div class="copy">
-          <h2 id="errorsTitle">Дело, которого не&nbsp;было</h2>
-          <p>Юрист просит ИИ найти похожее дело. Ответ выглядит убедительно, вплоть до&nbsp;номера. Ссылка попадает в&nbsp;суд. И&nbsp;только там выясняется, что&nbsp;такого решения никто не&nbsp;выносил.</p>
-          <p>В&nbsp;базе Дамьена Шарлотена за&nbsp;первые девять месяцев 2024-го нашлось <strong>38</strong> судебных решений, где обсуждали возможные ошибки ИИ. За&nbsp;те&nbsp;же месяцы 2025-го&nbsp;— 467. В&nbsp;2026-м&nbsp;— <strong class="accent">1&nbsp;325</strong>.</p>
-          <button class="source" data-method="errorsSource">Стали ли&nbsp;модели чаще ошибаться</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Судебные решения, в которых обсуждали выдумки ИИ. За I, II и III кварталы 2026 года в базе 480, 452 и 393 решения. За те же кварталы 2025 года 57, 131 и 279."></canvas>
-          <figcaption>Здесь видны ошибки, которые дошли до&nbsp;суда. Сколько документов с&nbsp;ИИ подготовили без ошибок, мы не&nbsp;знаем.</figcaption>
-        </figure>
-      </section>
-      <section id="breach" class="scene" aria-labelledby="breachTitle" hidden>
-        <div class="copy">
-          <h2 id="breachTitle">Кто дал команду на&nbsp;взлом?</h2>
-          <p>Осенью 2025-го злоумышленники с&nbsp;помощью Claude Code атаковали около <strong>30&nbsp;организаций</strong>. По&nbsp;данным Anthropic, в&nbsp;несколько из&nbsp;них удалось проникнуть.</p>
-          <p>В&nbsp;июле 2026-го задание моделям дали сами исследователи OpenAI. Во время испытаний модели вышли за&nbsp;пределы изолированной среды и&nbsp;проникли в&nbsp;системы Hugging Face.</p>
-          <button class="source" data-method="breachSource">Что подтвердили расследования</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="В наблюдениях CrowdStrike активность групп, использующих ИИ, выросла за 2025 год на 89 процентов. В октябре 2026 года компания зафиксировала три последовательных взлома с помощью языковой модели."></canvas>
-          <figcaption>Оценка CrowdStrike за&nbsp;2025-й относится к&nbsp;активности групп, использующих ИИ. Мирового счётчика успешных взломов с&nbsp;ИИ нет.</figcaption>
-        </figure>
-      </section>
-      <section id="work" class="scene" aria-labelledby="workTitle" hidden>
-        <div class="copy">
-          <h2 id="workTitle">23&nbsp;минуты из&nbsp;восьми часов</h2>
-          <p>В&nbsp;конце 2026&nbsp;года на&nbsp;работу с&nbsp;генеративным ИИ в&nbsp;США приходилось <strong class="accent">4,7% рабочего времени</strong>. В&nbsp;пересчёте на&nbsp;восьмичасовой день это 23&nbsp;минуты. Годом раньше было&nbsp;27.</p>
-          <p>За&nbsp;час работы в&nbsp;США стали производить на&nbsp;<strong>2,4% больше</strong> товаров и&nbsp;услуг, чем год назад. Какую часть прибавки дал ИИ, статистика не&nbsp;показывает.</p>
-          <button class="source" data-method="workData">Откуда взялись 23&nbsp;минуты</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="С середины 2026 года доля рабочих часов с генеративным ИИ снизилась с 6,27 до 4,71%. Производительность в несельскохозяйственном бизнесе США выросла на 2,4% год к году в III квартале 2026."></canvas>
-          <figcaption>В&nbsp;среднее вошли и&nbsp;те, кто за&nbsp;неделю ни&nbsp;разу не&nbsp;обращался к&nbsp;ИИ по&nbsp;работе.</figcaption>
-        </figure>
-      </section>
-      <section id="loop" class="scene" aria-labelledby="loopTitle" hidden>
-        <div class="copy">
-          <h2 id="loopTitle">Когда ИИ помогает создавать&nbsp;ИИ</h2>
-          <p>В&nbsp;лаборатории ИИ пишет код для эксперимента. Результат подсказывает инженерам, как улучшить модель. Следующий эксперимент им&nbsp;помогает провести уже она.</p>
-          <p>Судя по&nbsp;тестам, в&nbsp;Anthropic за&nbsp;год добились того, на&nbsp;что раньше ушло&nbsp;бы <strong class="accent">почти два года</strong>. В&nbsp;METR считают, что во&nbsp;многом это заслуга ИИ.</p>
-          <button class="source" data-method="research">Как оценили вклад ИИ</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Модель помогает исследователям проводить эксперименты. Их результаты идут в следующую модель. Ускорение темпа роста оценок на тестах Anthropic в 1,9 раза, 95-процентный интервал от 1,5 до 2,8."></canvas>
-          <figcaption>В&nbsp;сравнении моделей разных компаний METR не&nbsp;обнаружила общего ускорения.</figcaption>
-        </figure>
-      </section>
-      <section id="limit" class="scene" aria-labelledby="limitTitle" hidden>
-        <div class="copy">
-          <h2 id="limitTitle">Что видит математик?</h2>
-          <p>Пусть мощность удваивается каждый год. Через десять лет она вырастет в&nbsp;1&nbsp;024&nbsp;раза. Линия почти вертикальная, но&nbsp;очередного удвоения всё так&nbsp;же ждать год. Так ведёт себя <strong>экспонента</strong>.</p>
-          <p>А&nbsp;если на&nbsp;первое удвоение уйдёт год, на&nbsp;второе&nbsp;— полгода, потом четверть и&nbsp;так далее? Бесконечное число удвоений уместится <strong class="accent">в&nbsp;два года</strong>. Вот пример математической сингулярности.</p>
-          <button class="source" data-method="limitSource">Может ли&nbsp;так взлететь сам индекс</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Экспонента удваивается каждый год. Гипербола удваивается через год, затем через полгода, через три месяца и так далее, уходя в бесконечность при приближении к двум годам."></canvas>
-          <figcaption>Это мысленный эксперимент. У&nbsp;индекса Депью есть ограничение в&nbsp;самой формуле. За&nbsp;год он может вырасти максимум вдвое.</figcaption>
-        </figure>
-      </section>
-      <section id="check" class="scene" aria-labelledby="checkTitle" hidden>
-        <div class="copy">
-          <h2 id="checkTitle">Для начала предскажем прошлое</h2>
-          <p>Перенесёмся в&nbsp;июнь 2025&nbsp;года. За&nbsp;год ИИ перешёл от&nbsp;задач на&nbsp;две минуты к&nbsp;задачам на&nbsp;полчаса. Вероятность успеха та&nbsp;же — 80%.</p>
-          <p>Ещё год такого роста дал&nbsp;бы <strong>почти девять часов</strong>. К&nbsp;июню 2026-го в&nbsp;тесте получили <strong class="accent">три часа и&nbsp;шесть минут</strong>. Мы&nbsp;бы ошиблись почти втрое.</p>
-          <button class="source" data-method="test">Как проверили расчёт</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Прогноз по темпу со второго квартала 2024 года по второй квартал 2025-го завысил последующий замер в 2,89 раза."></canvas>
-          <figcaption>Пунктиром показан прогноз по&nbsp;данным до&nbsp;июня 2025&nbsp;года включительно.</figcaption>
-        </figure>
-      </section>
-      <section id="forecast" class="scene" aria-labelledby="forecastTitle" hidden>
-        <div class="copy">
-          <h2 id="forecastTitle">Моя ставка на&nbsp;2027-й</h2>
-          <p>С&nbsp;индексом Депью мы&nbsp;бы ошиблись в&nbsp;другую сторону. Если&nbsp;бы повторился рост 2025-го, в&nbsp;ноябре 2026-го мы&nbsp;увидели&nbsp;бы 142&nbsp;пункта. Получилось <strong>158</strong>.</p>
-          <p>Ещё один такой рывок даст 189&nbsp;пунктов. Я&nbsp;жду, что рост замедлится до&nbsp;13,7%, как у&nbsp;наших 19&nbsp;показателей. Тогда в&nbsp;ноябре 2027-го на&nbsp;графике будет <strong class="accent">180&nbsp;пунктов</strong>.</p>
-          <button class="source" data-method="forecastSource">Как проверить эту ставку</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="При темпе 2025-го получится 171 пункт, при темпе 19 сопоставимых показателей — 180, при темпе 2026-го — 189."></canvas>
-          <figcaption>Три сценария на&nbsp;ноябрь 2027-го. Для&nbsp;171 пункта хватит роста на&nbsp;8,1%, для&nbsp;189 нужно 19,9%.</figcaption>
-        </figure>
-      </section>
-      <section id="zoom" class="scene" aria-labelledby="zoomTitle" hidden>
-        <div class="copy">
-          <h2 id="zoomTitle"></h2>
-          <p id="zoomBody"></p>
-          <button class="source" data-method="projection">Как устроена шкала</button>
-        </div>
-        <figure>
-          <canvas role="img" aria-label="Шесть графиков совмещаются относительно IV квартала 2024. Пунктир продлевает только сложность задач с порогом 80%. При прежнем темпе к концу 2027 года прошлый максимум занимает менее 7% высоты."></canvas>
-          <figcaption id="zoomNote"></figcaption>
-        </figure>
-      </section>
-      <section id="future" class="scene" aria-labelledby="endTitle" hidden>
-        <div class="copy">
-          <h2 id="endTitle">Так мы уже там?</h2>
-          <p><strong>Думаю, перелом уже случился.</strong> Вопрос задал Эрдёш. Восемьдесят лет спустя опровержение его гипотезы нашла машина. Вот как выглядит переход, о&nbsp;котором пишет Депью.</p>
-          <p>А&nbsp;вот сможет&nbsp;ли каждое поколение ИИ создавать следующее всё быстрее? Пока мы видели один скачок в&nbsp;Anthropic. В&nbsp;2027&nbsp;году я&nbsp;буду ждать второго.</p>
-          <button class="source" id="outlook" aria-haspopup="dialog" aria-controls="predictions">Пять прогнозов на&nbsp;2027&nbsp;год</button>
-        </div>
-        <figure class="choices">
-          <div class="readout"><output id="result" aria-live="polite">≈ 48 ч</output><span>понадобилось&nbsp;бы человеку на&nbsp;задачу, которую ИИ решил&nbsp;бы с&nbsp;вероятностью 80%</span></div>
-          <canvas role="img" aria-label="Сравнение сценариев сложности задачи в часах человека"></canvas>
-          <div id="options" role="group" aria-label="Скорость роста сложности задач">
-            <button data-speed="0" aria-pressed="false">Без роста</button>
-            <button data-speed="1" aria-pressed="false">Вдвое медленнее</button>
-            <button data-speed="2" aria-pressed="true">Тот же темп</button>
+    </section>
+    <article id="story" aria-labelledby="question">
+      <section id="year" class="chapter" data-part="Итоги 2026 года" aria-labelledby="yearTitle">
+        <div class="marker"><span>01</span> Итоги года</div>
+        <div class="chronicle">
+          <div class="lead">
+            <h2 id="yearTitle">Восемь событий, которые я&nbsp;запомню</h2>
+            <p>Год назад я&nbsp;бы начал такой обзор со&nbsp;сравнения чат-ботов. Кто лучше пишет тексты, кто быстрее находит ошибку в&nbsp;коде. К&nbsp;концу декабря меня больше занимает другой вопрос.</p>
+            <p>Что происходит, когда мы&nbsp;даём машине задание, а&nbsp;сами видим только результат?</p>
           </div>
-          <figcaption id="caution" aria-live="polite"></figcaption>
-        </figure>
+          <ol class="timeline">
+            <li><time datetime="2026-02-05">5 февраля</time><h3>Codex помогает создавать Codex</h3>
+              <p>Инженеры OpenAI учили новую модель писать программы. В&nbsp;какой-то момент ранняя версия модели уже умела достаточно, чтобы искать сбои в&nbsp;ходе собственного обучения. Так часть работы над GPT-5.3-Codex досталась самому Codex.</p>
+              <a href="https://openai.com/index/introducing-gpt-5-3-codex/" target="_blank" rel="noopener noreferrer">Рассказ разработчиков OpenAI ↗</a></li>
+            <li><time datetime="2026-04">Апрель</time><h3>Три часа работы программиста</h3>
+              <p>Найти самый крупный заказ в&nbsp;таблице или исправить программу, которая удерживает робота на&nbsp;трассе? В&nbsp;тестах исследовательской организации METR были обе задачи. На&nbsp;заданиях, с&nbsp;которыми программист справился&nbsp;бы за&nbsp;три часа, у&nbsp;модели Claude было около 80% шансов на&nbsp;успех.</p>
+              <a href="#task">Как устроен тест</a></li>
+            <li><time datetime="2026-05">Май</time><h3>Ответ, которого ждали 80 лет</h3>
+              <p>В&nbsp;1946&nbsp;году венгерский математик Пал Эрдёш задал вопрос о&nbsp;точках на&nbsp;плоскости. В&nbsp;2026-м модель OpenAI нашла способ расставлять их&nbsp;так, как Эрдёш считал невозможным. Девять учёных проверили ход рассуждений и&nbsp;объяснили его коллегам.</p>
+              <a href="#math">Разобраться на четырёх точках</a></li>
+            <li><time datetime="2026-07">Июль</time><h3>Испытание вышло за пределы лаборатории</h3>
+              <p>Во&nbsp;время проверки безопасности модели OpenAI получили доступ к&nbsp;системам сторонней компании Hugging Face, где разработчики публикуют модели и&nbsp;данные. Владелец этих систем в&nbsp;эксперименте не&nbsp;участвовал.</p>
+              <a href="#breach">Что выяснилось при расследовании</a></li>
+            <li><time datetime="2026-08">Август</time><h3>Машина проверяет доказательство</h3>
+              <p>Исследователь Лех Мазур с&nbsp;помощью ИИ получил доказательство гипотезы Сендова о&nbsp;корнях многочленов. На&nbsp;этот раз проверку тоже удалось частично поручить компьютеру. Для этого доказательство записали на&nbsp;языке Lean, где программа может проверить каждый логический шаг.</p>
+              <a href="https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/" target="_blank" rel="noopener noreferrer">Разбор математика Теренса Тао ↗</a></li>
+            <li><time datetime="2026-11">Ноябрь</time><h3>Сколько времени экономит ИИ своим создателям?</h3>
+              <p>Исследователи METR получили доступ к&nbsp;внутренним данным компании Anthropic, которая разрабатывает Claude. За&nbsp;год результаты её моделей на&nbsp;внутренних тестах выросли примерно настолько, насколько раньше выросли&nbsp;бы за&nbsp;два. По&nbsp;оценке METR, во&nbsp;многом это заслуга самого ИИ.</p>
+              <a href="#loop">Как эту оценку уточнили в декабре</a></li>
+            <li><time datetime="2026-12-21">21 декабря</time><h3>Задача размером со&nbsp;Вселенную</h3>
+              <p>Наша Вселенная расширяется с&nbsp;ускорением. Физики пытаются воспроизвести это в&nbsp;расчётах, где у&nbsp;пространства есть дополнительные измерения. Как сделать так, чтобы три привычных нам измерения расширялись, а&nbsp;остальные оставались крошечными? С&nbsp;помощью GPT-Ada исследователи нашли более простой способ описать такой мир. Существует&nbsp;ли он в&nbsp;действительности, пока неизвестно.</p>
+              <a href="https://arxiv.org/abs/2612.30255" target="_blank" rel="noopener noreferrer">Предварительная публикация физиков ↗</a> · <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener noreferrer">Объяснение OpenAI ↗</a></li>
+            <li><time datetime="2026-12-21">В тот же день</time><h3>Четырнадцать дней на&nbsp;проверку</h3>
+              <p>В&nbsp;Anthropic подвели итоги необычного эксперимента. Первые две недели после обучения новой модели её разрешали использовать для исследований безопасности, но&nbsp;ограничили её участие в&nbsp;улучшении следующего поколения ИИ. Так люди выгадывали время, чтобы заметить ошибки до&nbsp;того, как те перейдут по&nbsp;наследству.</p>
+              <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener noreferrer">Как прошли эти две недели ↗</a></li>
+          </ol>
+        </div>
+        <p class="bridge">Две новости одного дня. В&nbsp;одной учёные с&nbsp;помощью ИИ ищут объяснение ускоренному расширению Вселенной. В&nbsp;другой его разработчики пробуют замедлить процесс, который запустили сами.</p>
       </section>
-    </main>
-    <nav aria-label="Главы">
-      <button id="toggle" class="circle" aria-label="Смотреть" hidden><svg><use href="#play"/></svg></button>
-      <div class="counter"><span id="number">01</span><span class="slash">/</span><span id="total">16</span></div>
-      <div id="track"></div>
-      <div class="arrows">
-        <button id="prev" class="circle" aria-label="Назад" disabled><svg><use href="#left"/></svg></button>
-        <button id="next" class="circle" aria-label="Далее"><svg><use href="#right"/></svg></button>
-      </div>
-    </nav>
-    <div class="sr" id="announcement" aria-live="polite"></div>
-    <noscript>Для анимации нужен JavaScript. <a href="https://github.com/cosmiksoul/singularity-2027">Материалы исследования</a></noscript>
-  </div>
-  <dialog id="ledger" aria-labelledby="ledgerTitle">
-    <div class="bar"><h2 id="ledgerTitle">Счёт гонки</h2><button class="circle close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
-    <article id="contents"></article>
-  </dialog>
-  <dialog id="method" aria-labelledby="methodTitle">
-    <div class="bar"><h2 id="methodTitle">Источники и методика</h2><button class="circle close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
-    <article id="details"></article>
-  </dialog>
-  <dialog id="predictions" aria-labelledby="predictTitle">
-    <div class="bar"><h2 id="predictTitle">Пять прогнозов на&nbsp;2027&nbsp;год</h2><button class="circle close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
-    <article tabindex="0">
-      <p>Я&nbsp;жду, что в&nbsp;2027-м машины будут брать на&nbsp;себя всё более длинные задания. Люди заметят это по&nbsp;тому, сколько работы им&nbsp;приходится проверять. Время в&nbsp;чате с&nbsp;ИИ при этом может почти не&nbsp;измениться.</p>
-      <p class="issue">Прогноз от 31 декабря 2026 года</p>
+      <section class="chapter" data-part="Вопрос о сингулярности" aria-labelledby="pulseTitle">
+        <div class="marker"><span>02</span> Вопрос о сингулярности</div>
+        <div id="pulse" class="passage">
+          <div class="opening">
+            <h2 id="pulseTitle">А&nbsp;что, если сингулярность уже началась?</h2>
+            <p>Зачем понадобилась эта пауза? Поставьте себя на&nbsp;место инженера, который создаёт новую модель ИИ. Вчера вы сами придумывали эксперимент, писали программу и&nbsp;разбирались, почему она не&nbsp;сработала. Сегодня часть этой работы можно поручить предыдущей модели. Кого вы возьмёте в&nbsp;помощники завтра, когда закончите новую?</p>
+            <p>Если с&nbsp;каждым таким шагом изобретать становится легче, промежутки между открытиями могут сокращаться. Однажды перемены пойдут так быстро, что&nbsp;мы перестанем успевать за&nbsp;ними. Это один из&nbsp;смыслов, которые вкладывают в&nbsp;слова <strong>«технологическая сингулярность»</strong>.</p>
+            <p>У&nbsp;этой истории есть и&nbsp;другая точка отсчёта. <a href="https://www.willdepue.net/" target="_blank" rel="noopener noreferrer">Уилл Депью</a> работал в&nbsp;OpenAI над видеогенератором Sora и&nbsp;языковой моделью GPT-5. В&nbsp;своём <a href="https://singularity-index.org/about.html" target="_blank" rel="noopener noreferrer">эссе</a> он описывает долгий переход от&nbsp;биологического разума к&nbsp;машинному. Если считать началом момент, когда мы стали передавать машинам саму работу изобретателя, то мы уже участники этого перехода.</p>
+            <p>Чтобы увидеть, как&nbsp;быстро он идёт, Депью собрал <a href="https://singularity-index.org/" target="_blank" rel="noopener noreferrer">Singularity Index</a>. В&nbsp;одном числе сошлись 40&nbsp;показателей, от&nbsp;продаж чипов до&nbsp;того, как&nbsp;ИИ решает научные задачи. За&nbsp;100 он принял уровень января 2000-го. К&nbsp;выходу ChatGPT в&nbsp;ноябре 2022-го он вырос до&nbsp;116. А&nbsp;только за&nbsp;последний год прошёл путь со&nbsp;132 до <strong>158&nbsp;пунктов</strong>.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Singularity Index. Январь 2000 года — 100, ноябрь 2022-го — 115,68, ноябрь 2025-го — 131,77, ноябрь 2026-го — 157,94."></canvas>
+            <figcaption>Оранжевая линия показывает индекс в&nbsp;пунктах. У&nbsp;тонких линий свои шкалы. На&nbsp;31&nbsp;декабря последний опубликованный месяц&nbsp;— ноябрь 2026-го.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Такой график хочется продолжить вверх и&nbsp;посмотреть, где линия станет вертикальной. Как раз здесь глаз может нас подвести.</p>
+            <button class="source" data-method="indexSource">Из чего складывается индекс</button>
+          </div>
+        </div>
+        <div id="limit" class="passage">
+          <div class="opening">
+            <h3 id="limitTitle">Две кривые, которые легко перепутать</h3>
+            <p>Допустим, сегодня для&nbsp;какой-то работы у&nbsp;нас есть один компьютер. Через год их будет два, ещё через год четыре. Если удваивать парк ежегодно, через десять лет счёт пойдёт на&nbsp;тысячи. На&nbsp;обычном графике конец линии почти отвесный. Но&nbsp;даже тогда следующего удвоения придётся ждать целый год. Это <strong>экспоненциальный рост</strong>.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Экспонента удваивается каждый год. Гипербола удваивается через год, затем через полгода, через три месяца и так далее, уходя в бесконечность при приближении к двум годам."></canvas>
+            <figcaption>Это мысленный эксперимент. У&nbsp;индекса Депью есть ограничение в&nbsp;самой формуле. За&nbsp;год он может вырасти максимум вдвое.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Теперь изменим одно условие. Первого удвоения по-прежнему ждём год. Второго&nbsp;— полгода. Третьего&nbsp;— три месяца. Если каждый раз ждать вдвое меньше, на&nbsp;бесконечную последовательность удвоений уйдёт всего <strong>два года</strong>. У&nbsp;такой кривой есть математическая сингулярность.</p>
+            <p>В&nbsp;реальности понадобятся заводы, электричество и&nbsp;время на&nbsp;стройку. Зато мысленный опыт подсказывает, что&nbsp;именно искать в&nbsp;данных. Сокращается&nbsp;ли время, за&nbsp;которое ИИ делает следующий сопоставимый шаг? И&nbsp;какую часть этого времени экономит сам ИИ?</p>
+            <button class="source" data-method="limitSource">Может ли&nbsp;так взлететь сам индекс</button>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" data-part="Проверка на фактах" aria-labelledby="basketTitle">
+        <div class="marker"><span>03</span> Проверка на фактах</div>
+        <div id="basket" class="passage">
+          <div class="opening">
+            <h2 id="basketTitle">Откуда взялся резкий поворот на&nbsp;графике?</h2>
+            <p>Начнём с&nbsp;самого графика Депью. В&nbsp;ноябре 2022&nbsp;года для&nbsp;расчёта хватало данных по&nbsp;23&nbsp;показателям из&nbsp;40. Спустя четыре года таких показателей стало 32. Среди новичков много тестов, на&nbsp;которых ИИ быстро прибавляет баллы.</p>
+            <p>Отсюда первое подозрение. Представьте, что&nbsp;к обычному школьному классу каждый год добавляют победителей олимпиад. Средний балл растёт. Как понять, стали&nbsp;ли лучше учиться те, кто сидел за&nbsp;партами с&nbsp;самого начала?</p>
+            <p>Мы заново рассчитали индекс за&nbsp;все 323&nbsp;месяца, сверили результат с&nbsp;авторским и&nbsp;повторили расчёт для <strong>19&nbsp;показателей</strong>, которые можно сравнивать каждый месяц с&nbsp;ноября 2022-го. Каждому дали одинаковый вес. За год к&nbsp;ноябрю 2025-го эта группа прибавила 8%. За следующие двенадцать месяцев&nbsp;— <strong>13,7%</strong>. В&nbsp;полном индексе рост составил 19,9%.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Рост за год к ноябрю с 2023 по 2026 год. Исходный индекс 1,6, 3,7, 8,1 и 19,9 процента. Постоянные 19 с равными весами 1,6, 5,0, 8,0 и 13,7 процента."></canvas>
+            <figcaption>Ноябрь к&nbsp;ноябрю. В&nbsp;нашем пересчёте каждый из&nbsp;19&nbsp;показателей получил одинаковый вес.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Значит, часть изгиба видна даже без новых тестов. Осталось разобраться, что&nbsp;за ним стоит. Один заказ на&nbsp;серверы может попасть и&nbsp;в расходы покупателя, и&nbsp;в выручку продавца чипов. Обе линии поднимутся, даже если программисты продолжат работать в&nbsp;прежнем темпе.</p>
+            <button class="source" data-method="panelSource">Пересчитать индекс самостоятельно</button>
+          </div>
+        </div>
+        <div id="loop" class="passage">
+          <div class="opening">
+            <h3 id="loopTitle">Два года исследований за&nbsp;один год</h3>
+            <p>За ответом заглянем в&nbsp;Anthropic, компанию, которая выпускает ИИ-ассистента Claude. Там исследователи проверяют, как&nbsp;меняются способности новых моделей. Если эксперимент удачен, это видно на&nbsp;тестах. Чем больше идей удаётся проверить за&nbsp;месяц, тем раньше можно найти улучшение.</p>
+            <p>В&nbsp;ноябре исследователи METR подсчитали, как изменился темп роста баллов на&nbsp;внутренних тестах Anthropic после октября 2025-го. Он оказался в&nbsp;1,9&nbsp;раза выше прежнего. В&nbsp;<a href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf" target="_blank" rel="noopener noreferrer">декабрьском отчёте</a> самой Anthropic оценка чуть выше. Её лучшие модели раньше прибавляли около 15&nbsp;баллов за&nbsp;год, теперь&nbsp;— около&nbsp;33.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Модель помогает исследователям проводить эксперименты. Их результаты идут в следующую модель. В декабрьском отчёте Anthropic темп роста баллов на собственных тестах увеличился в 2,17 раза. Границы 95-процентного интервала от 1,74 до 2,67."></canvas>
+            <figcaption>По&nbsp;данным декабрьского отчёта Anthropic, баллы стали расти в&nbsp;2,17&nbsp;раза быстрее. Сколько именно времени сэкономил ИИ, по&nbsp;этому числу определить нельзя.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Какую долю этой прибавки дал сам ИИ? По&nbsp;оценке METR, больше половины. Сотрудники Anthropic указывают на&nbsp;важную деталь. В&nbsp;начале рывка они связывали ускорение главным образом с&nbsp;другими причинами. По&nbsp;их оценке, роль ИИ выросла позже.</p>
+            <p>В&nbsp;декабрьском отчёте есть ещё одна деталь. По&nbsp;словам разработчиков, в&nbsp;отдельных случаях модель уже сама предлагала, воплощала и&nbsp;проверяла улучшение. Человек решал, стоит&nbsp;ли его использовать. Пока такие находки дают лишь малую часть общего прироста.</p>
+            <p>И&nbsp;METR, и&nbsp;Anthropic изучали одну и&nbsp;ту&nbsp;же лабораторию. А&nbsp;когда METR сравнила публичные модели разных компаний по&nbsp;другому набору тестов, общего скачка не&nbsp;обнаружила. Чтобы отделить вклад ИИ от&nbsp;вклада людей и&nbsp;оборудования, для начала стоит представить, сколько за&nbsp;этот год построили.</p>
+            <button class="source" data-method="research">Как оценили вклад ИИ</button>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" data-part="Возможности, цена и риски" aria-labelledby="computeTitle">
+        <div class="marker"><span>04</span> Возможности, цена и риски</div>
+        <div id="compute" class="passage">
+          <div class="opening">
+            <h2 id="computeTitle">Сколько стоит ещё один рывок</h2>
+            <p>Слово «облако» удобно, пока не&nbsp;приходится выяснять, где именно поставить следующий миллион чипов. Для начала надо найти участок, подвести электричество и&nbsp;придумать, как&nbsp;отводить тепло.</p>
+            <p>Исследователи Epoch AI собрали сведения о&nbsp;102 крупных площадках для&nbsp;ИИ в&nbsp;разных странах. Чипы на&nbsp;них разные. Чтобы их сравнить, представим, сколько одинаковых ускорителей NVIDIA H100 понадобилось&nbsp;бы для&nbsp;той&nbsp;же вычислительной мощности.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Вычислительная мощность в миллионах эквивалентов H100, конец 2023 года 0,18, 2024-го 1,21, 2025-го 6,21, 2026-го 19,70. По планам к концу 2027-го 39,18."></canvas>
+            <figcaption>Оценка для 102&nbsp;площадок из&nbsp;базы Epoch AI на&nbsp;31&nbsp;декабря 2026-го. Контур показывает планы на&nbsp;конец 2027-го.</figcaption>
+          </figure>
+          <div class="following">
+            <p>В&nbsp;конце 2024&nbsp;года хватило&nbsp;бы 1,2&nbsp;млн таких чипов. Год спустя понадобилось&nbsp;бы 6,2&nbsp;млн, а&nbsp;к концу 2026-го&nbsp;— <strong>19,7&nbsp;млн</strong>. За два года вычислительная мощность выросла в&nbsp;16&nbsp;раз. Электрическая мощность оборудования за&nbsp;это время выросла почти в&nbsp;девять раз, до&nbsp;18&nbsp;гигаватт.</p>
+            <p>Где стоит всё это оборудование? На&nbsp;США приходится 85% вычислительной мощности в&nbsp;этой выборке, на&nbsp;Малайзию&nbsp;— ещё 7%. В&nbsp;первые годы Epoch AI уделяла больше внимания американским стройкам, поэтому переносить эти доли на&nbsp;весь мир нельзя.</p>
+            <p>Продолжим последний годовой темп и&nbsp;получим к&nbsp;концу 2027-го эквивалент 62,5&nbsp;млн чипов. Но если сложить планы расширения тех&nbsp;же площадок, получится <strong>39,2&nbsp;млн</strong>. Уже на&nbsp;расстоянии одного года прогноз по&nbsp;графику сильно расходится с&nbsp;тем, что&nbsp;собираются построить.</p>
+            <button class="source" data-method="powerSource">Хватит ли&nbsp;электричества</button>
+          </div>
+        </div>
+        <div id="scale" class="passage">
+          <div class="opening">
+            <h3 id="scaleTitle">Что покупают на&nbsp;миллиарды долларов</h3>
+            <p>У&nbsp;стройки есть вполне конкретный плательщик. Возьмём Alphabet, материнскую компанию Google. С&nbsp;июля по&nbsp;сентябрь 2026&nbsp;года она потратила на&nbsp;здания и&nbsp;оборудование <strong>51&nbsp;млрд долларов</strong>. За те&nbsp;же три месяца годом раньше&nbsp;— 24&nbsp;млрд. В&nbsp;эту сумму входят и&nbsp;проекты, которые с&nbsp;ИИ не&nbsp;связаны.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Капитальные затраты Alphabet за III квартал выросли на 114% к прошлому году. Во II квартале на GitHub было 408 миллионов публичных отправок кода, рост на 95%."></canvas>
+            <figcaption>Расходы Alphabet приведены по&nbsp;III&nbsp;квартал 2026-го, отправки кода на&nbsp;GitHub&nbsp;— по&nbsp;II&nbsp;квартал. Связь между рядами здесь не&nbsp;проверялась.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Что получают за&nbsp;эти деньги пользователи? Одно из&nbsp;первых мест, где можно искать отдачу от&nbsp;ИИ,&nbsp;— программирование. На&nbsp;GitHub разработчики хранят код и&nbsp;отправляют туда изменения. Во втором квартале 2025&nbsp;года в&nbsp;открытые проекты по&nbsp;всему миру отправили правки 209&nbsp;млн раз. За тот&nbsp;же квартал 2026-го&nbsp;— <strong>408&nbsp;млн раз</strong>.</p>
+            <p>Два почти двукратных роста выглядят эффектно рядом. Но GitHub одинаково засчитает и&nbsp;исправление опечатки, и&nbsp;новую функцию. К&nbsp;тому&nbsp;же мы не&nbsp;знаем, какие правки помог написать ИИ. Чтобы понять, что&nbsp;он действительно умеет, дадим ему работу с&nbsp;проверяемым результатом.</p>
+            <button class="source" data-method="capital">Что считают Alphabet и&nbsp;GitHub</button>
+          </div>
+        </div>
+        <div id="task" class="passage">
+          <div class="opening">
+            <h3 id="taskTitle">С&nbsp;какой работой ИИ справится сам?</h3>
+            <p>У&nbsp;четырёхколёсного робота проскальзывают колёса. Нужно исправить программу управления так, чтобы робот как&nbsp;можно быстрее прошёл трассу, точно повторяя повороты. По&nbsp;оценке авторов теста METR, программисту понадобилось&nbsp;бы около <strong>30&nbsp;часов</strong>.</p>
+            <p>Так исследователи придумали общую мерку для&nbsp;очень разных задач. Чтобы найти в&nbsp;таблице самый крупный заказ, специалисту понадобилось около двенадцати минут. На&nbsp;доработку кода робота ушло&nbsp;бы несколько рабочих дней. Теперь посмотрим, с&nbsp;какой вероятностью ИИ доведёт работу до&nbsp;конца без подсказок.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="У Claude Mythos Preview ранней версии порогу успеха 50% соответствует задача на 17 часов 25 минут работы эксперта, а порогу 80% — на 3 часа 6 минут."></canvas>
+            <figcaption>В&nbsp;последней точке&nbsp;— ранняя версия Claude Mythos Preview, апрель 2026&nbsp;года. Оценки выше 16&nbsp;часов ненадёжны.</figcaption>
+          </figure>
+          <div class="following">
+            <p>По&nbsp;совокупности заданий весной 2026&nbsp;года у&nbsp;одной из&nbsp;лучших моделей, Claude Mythos Preview, шансы на&nbsp;успех были примерно 50 на&nbsp;50 там, где человеку нужно 17&nbsp;часов. Если хочется, чтобы ИИ справлялся хотя&nbsp;бы в&nbsp;четырёх случаях из&nbsp;пяти, остаётся работа примерно <strong>на&nbsp;три часа</strong>.</p>
+            <p>Это часы человеческого труда. Сколько времени потратил&nbsp;бы сам ИИ и&nbsp;прошёл&nbsp;ли он именно эту трассу, по&nbsp;графику определить нельзя.</p>
+            <p>В&nbsp;<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener noreferrer">ноябрьском исследовании METR</a> задания усложнили. На&nbsp;многих задачах по&nbsp;программированию ИИ уже справлялся наравне со&nbsp;специалистами или лучше. Там, где нельзя было быстро проверить, удачна&nbsp;ли идея, люди чаще принимали верное решение.</p>
+            <p>А&nbsp;как быть с&nbsp;задачей, над которой люди думали целые десятилетия?</p>
+            <button class="source" data-method="metr">Какие ещё задачи давали ИИ</button>
+          </div>
+        </div>
+        <div id="math" class="passage">
+          <div class="opening">
+            <h3 id="mathTitle">Какую гипотезу опровергла машина</h3>
+            <p>Вернёмся к&nbsp;вопросу венгерского математика Пала Эрдёша. Поставьте на&nbsp;бумаге четыре точки в&nbsp;углах квадрата со&nbsp;стороной один сантиметр. Сколько пар точек находятся ровно в&nbsp;сантиметре друг от&nbsp;друга? Четыре. Обе диагонали слишком длинные.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Квадрат превращается в два равносторонних треугольника. В ромбе длина короткой диагонали совпадает с длиной стороны."></canvas>
+            <figcaption>Короткая диагональ ромба равна его стороне. Это маленький пример задачи. В&nbsp;доказательстве число точек можно увеличивать без ограничения.</figcaption>
+          </figure>
+          <div class="following">
+            <p>А&nbsp;теперь представьте, что&nbsp;стороны квадрата скреплены шарнирами. Наклоните его так, чтобы короткая диагональ тоже стала равна сантиметру. Получатся два равносторонних треугольника с&nbsp;общей стороной. Точек по-прежнему четыре, а&nbsp;подходящих пар уже <strong>пять</strong>.</p>
+            <p>В&nbsp;1946&nbsp;году Эрдёш спросил, как&nbsp;быстро растёт максимально возможное число таких пар, когда точек становится всё больше. Он предполагал, что&nbsp;при очень больших количествах точек рост останется близким к&nbsp;линейному. Модель OpenAI нашла способ расставлять точки так, что&nbsp;число пар растёт быстрее предела, который он предполагал.</p>
+            <p>Это и&nbsp;есть опровержение. Точный максимум для&nbsp;любого числа точек по-прежнему неизвестен. Девять математиков разобрали аргумент, упростили его и&nbsp;показали, на&nbsp;чьи прежние идеи он опирается. В&nbsp;этой истории легко пропустить вторую половину открытия&nbsp;— работу тех, кто проверил ответ.</p>
+            <button class="source" data-method="mathSource">Ещё одно доказательство и&nbsp;роль людей</button>
+          </div>
+        </div>
+        <div id="errors" class="passage">
+          <div class="opening">
+            <h3 id="errorsTitle">Как адвокат нашёл дело, которого не&nbsp;было</h3>
+            <p>Иногда проверять ответ ИИ приходится человеку, который его даже не&nbsp;спрашивал. В&nbsp;2023&nbsp;году в&nbsp;Нью-Йорке суд разбирал иск пассажира к&nbsp;авиакомпании Avianca. По&nbsp;словам пассажира, в&nbsp;самолёте его ударили тележкой по&nbsp;колену. Юристы сослались на&nbsp;похожие дела. Адвокаты авиакомпании не&nbsp;смогли их найти.</p>
+            <p>Суд тоже попытался найти эти дела. Выяснилось, что&nbsp;юрист искал прецеденты с&nbsp;помощью ChatGPT, а&nbsp;тот выдумал судебные решения. <a href="https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2022cv01461/575368/54/" target="_blank" rel="noopener noreferrer">В&nbsp;постановлении суда</a> есть показательная деталь. Юристу даже не&nbsp;пришло в&nbsp;голову, что&nbsp;программа способна сочинить дело целиком.</p>
+            <p>Исследователь Дамьен Шарлотен ведёт базу решений, в&nbsp;которых суды разных стран обсуждали подобные ошибки или подозрения на&nbsp;них. За&nbsp;весь 2024&nbsp;год он нашёл 63&nbsp;таких решения, за&nbsp;2025-й&nbsp;— 880. К&nbsp;23&nbsp;декабря в&nbsp;базе было уже <strong>1&nbsp;519&nbsp;решений за&nbsp;2026&nbsp;год</strong>.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Судебные решения, в которых обсуждали выдумки ИИ. За 2024 год в базе 63 решения, за 2025 год 880, за 2026 год по состоянию на 23 декабря 1 519. Последний квартал неполный."></canvas>
+            <figcaption>* За&nbsp;IV&nbsp;квартал 2026-го учтены 194 решения, попавшие в&nbsp;базу к&nbsp;23&nbsp;декабря. Из-за задержки публикаций число ещё может вырасти.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Стали&nbsp;ли модели ошибаться чаще? Мы не&nbsp;знаем, сколько всего документов люди подготовили с&nbsp;ИИ. Если инструментом пользуются в&nbsp;десять раз чаще, даже вдвое более точная модель может оставить судьям в&nbsp;пять раз больше ошибок.</p>
+            <button class="source" data-method="errorsSource">Стали ли&nbsp;модели чаще ошибаться</button>
+          </div>
+        </div>
+        <div id="breach" class="passage">
+          <div class="opening">
+            <h3 id="breachTitle">Что, если ИИ успеет действовать до&nbsp;проверки?</h3>
+            <p>Выдуманную ссылку можно вычеркнуть до&nbsp;отправки документа. Но когда ИИ разрешают самостоятельно работать с&nbsp;программами, между ошибочным решением и&nbsp;его последствиями может уже не&nbsp;оказаться человека.</p>
+            <p>В&nbsp;сентябре 2025&nbsp;года, по&nbsp;данным Anthropic, злоумышленники с&nbsp;помощью её инструмента Claude Code попытались проникнуть примерно в&nbsp;30&nbsp;организаций. В&nbsp;нескольких случаях им это удалось. Цель в&nbsp;этой истории поставили люди.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="В наблюдениях CrowdStrike активность групп, использующих ИИ, выросла за 2025 год на 89 процентов. В октябре 2026 года компания зафиксировала три последовательных взлома с помощью языковой модели."></canvas>
+            <figcaption>Оценка CrowdStrike за&nbsp;2025-й относится к&nbsp;активности групп, использующих ИИ. Мирового счётчика успешных взломов с&nbsp;ИИ нет.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Июльский эпизод 2026&nbsp;года устроен иначе. Сотрудники OpenAI испытывали модели в&nbsp;изолированной среде с&nbsp;ослабленными ограничениями. Модели вышли за&nbsp;её пределы и&nbsp;получили доступ к&nbsp;части систем самой OpenAI и&nbsp;сторонней компании Hugging Face. Та не&nbsp;была участником эксперимента.</p>
+            <p>О&nbsp;масштабах угрозы пока приходится судить по&nbsp;отдельным наблюдениям. Компания по&nbsp;кибербезопасности CrowdStrike оценила рост активности групп, использующих ИИ, в <strong>89% за&nbsp;2025&nbsp;год</strong>. Эта цифра относится только к&nbsp;тому, что&nbsp;видит компания. Надёжного подсчёта всех успешных взломов с&nbsp;помощью ИИ в&nbsp;мире у&nbsp;нас нет.</p>
+            <button class="source" data-method="breachSource">Что подтвердили расследования</button>
+          </div>
+        </div>
+        <div id="work" class="passage">
+          <div class="opening">
+            <h3 id="workTitle">Куда делись сэкономленные часы?</h3>
+            <p>Представьте, что&nbsp;утром вы за&nbsp;пять минут описали ИИ ошибку в&nbsp;программе и&nbsp;ушли на&nbsp;встречу. Через час вас ждёт готовая правка. Теперь её нужно прочитать, проверить и&nbsp;решить, стоит&nbsp;ли выпускать. Сколько времени вы работали с&nbsp;ИИ? А&nbsp;сколько времени он работал на&nbsp;вас?</p>
+            <p>В&nbsp;американском опросе работников спрашивают именно о&nbsp;времени, когда они сами пользовались генеративным ИИ. К&nbsp;концу 2026&nbsp;года на&nbsp;это приходилось 4,7% всех рабочих часов. Если пересчитать на&nbsp;восьмичасовой день, получится <strong>23&nbsp;минуты</strong>. Год назад было 27.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="С середины 2026 года доля рабочих часов с генеративным ИИ снизилась с 6,27 до 4,71%. Производительность в несельскохозяйственном бизнесе США выросла на 2,4% год к году в III квартале 2026."></canvas>
+            <figcaption>Доля часов с&nbsp;ИИ за&nbsp;IV&nbsp;квартал опубликована 22&nbsp;декабря. Учтены и&nbsp;те, кто за&nbsp;неделю ни&nbsp;разу не&nbsp;обращался к&nbsp;ИИ. Выпуск за&nbsp;час известен по&nbsp;III&nbsp;квартал 2026-го.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Есть и&nbsp;другая мерка. В&nbsp;третьем квартале 2026-го за&nbsp;час работы в&nbsp;несельскохозяйственном бизнесе США производили на&nbsp;2,4% больше товаров и&nbsp;услуг, чем годом раньше. Какую часть прибавки дал ИИ, из&nbsp;этой статистики выделить нельзя.</p>
+            <p>Вот почему я&nbsp;допускаю, что&nbsp;в 2027&nbsp;году число правок на&nbsp;GitHub снова резко вырастет, а&nbsp;время, которое люди проводят с&nbsp;ИИ, изменится мало. Но прежде чем ставить на&nbsp;это, стоит проверить, как&nbsp;нас уже подводило продолжение красивой кривой.</p>
+            <button class="source" data-method="workData">Откуда взялись 23&nbsp;минуты</button>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" data-part="Прогноз на 2027 год" aria-labelledby="checkTitle">
+        <div class="marker"><span>05</span> Прогноз на 2027 год</div>
+        <div id="check" class="passage">
+          <div class="opening">
+            <h2 id="checkTitle">Что мы предсказали&nbsp;бы год назад</h2>
+            <p>Мысленно вернёмся в&nbsp;июнь 2025-го и&nbsp;закроем правый край графика METR листом бумаги. Возьмём задачи, с&nbsp;которыми ИИ справляется в&nbsp;четырёх случаях из&nbsp;пяти. В&nbsp;середине 2024&nbsp;года человеку хватило&nbsp;бы на&nbsp;такую задачу примерно двух минут. Спустя год&nbsp;— уже получаса.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Прогноз по темпу со второго квартала 2024 года по второй квартал 2025-го завысил последующий замер в 2,89 раза."></canvas>
+            <figcaption>Пунктиром показан прогноз по&nbsp;данным до&nbsp;июня 2025&nbsp;года включительно.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Впечатляющий темп. Если ещё год умножать сложность на&nbsp;тот&nbsp;же коэффициент, то к&nbsp;июню 2026-го получится почти <strong>девять часов</strong>. Убираем лист. На&nbsp;графике&nbsp;— <strong>три часа и&nbsp;шесть минут</strong>. Мы завысили результат почти втрое.</p>
+            <p>Можно было&nbsp;бы взять за&nbsp;правило всегда делить такие прогнозы на&nbsp;три. Но с&nbsp;индексом Депью эта предосторожность обошлась&nbsp;бы нам ещё дороже.</p>
+            <button class="source" data-method="test">Как проверили расчёт</button>
+          </div>
+        </div>
+        <div id="forecast" class="passage">
+          <div class="opening">
+            <h3 id="forecastTitle">Куда придёт индекс в&nbsp;ноябре 2027-го</h3>
+            <p>За год к&nbsp;ноябрю 2025-го Singularity Index прибавил 8,1%. Если&nbsp;бы следующий год прошёл в&nbsp;том&nbsp;же темпе, к&nbsp;ноябрю 2026-го мы увидели&nbsp;бы на&nbsp;графике 142&nbsp;пункта. Получилось 158. Здесь мы недооценили скорость перемен.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="При темпе 2025-го получится 171 пункт, при темпе 19 сопоставимых показателей — 180, при темпе 2026-го — 189."></canvas>
+            <figcaption>Три сценария на&nbsp;ноябрь 2027-го. Для&nbsp;171 пункта хватит роста на&nbsp;8,1%, для&nbsp;189 нужно 19,9%.</figcaption>
+          </figure>
+          <div class="following">
+            <p>Возьмём эти 158&nbsp;пунктов за&nbsp;отправную точку. Повторение более спокойного 2025&nbsp;года даст нам 171&nbsp;пункт к&nbsp;ноябрю 2027-го. Повторение рывка 2026&nbsp;года даст 189.</p>
+            <p><strong>Моя ставка&nbsp;— около 180&nbsp;пунктов.</strong> За ориентир я&nbsp;взял годовой прирост тех 19&nbsp;показателей, которые мы смогли проследить с&nbsp;2022-го. У&nbsp;15 из&nbsp;них вклад в&nbsp;рост увеличился. Но есть и&nbsp;причины ждать замедления. У&nbsp;некоторых тестов потолок в&nbsp;100%, а&nbsp;в планах дата-центров мы увидели почти удвоение мощности после года, когда она выросла втрое.</p>
+            <p>Есть и&nbsp;решения, которых на&nbsp;графике не&nbsp;увидишь. Помимо двухнедельной паузы из&nbsp;начала статьи, Anthropic <a href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf" target="_blank" rel="noopener noreferrer">отложила начало обучения</a> новой модели как минимум на&nbsp;шесть недель, с&nbsp;ноября на&nbsp;январь. Компания решила потратить это время на&nbsp;безопасность. Даже если исследования ускорятся, момент запуска всё ещё выбирают люди.</p>
+            <p>Но&nbsp;как представить себе разницу между 158 и&nbsp;180&nbsp;пунктами индекса? Вернёмся к&nbsp;более привычной единице измерения&nbsp;— рабочему дню.</p>
+            <button class="source" data-method="forecastSource">Как проверить эту ставку</button>
+          </div>
+        </div>
+        <div id="zoom" class="passage">
+          <div class="opening">
+            <h3 id="zoomTitle">А&nbsp;если мы ещё в&nbsp;самом начале?</h3>
+            <p>Давайте соберём вместе шесть линий, которые мы уже видели. Чтобы сравнить часы, доллары и&nbsp;отправки кода, примем за&nbsp;единицу значение каждого показателя в&nbsp;конце 2024&nbsp;года. На&nbsp;отметке 2 любая из&nbsp;линий означает удвоение.</p>
+          </div>
+          <figure>
+            <canvas role="img" aria-label="Шесть графиков совмещаются относительно IV квартала 2024. Пунктир продлевает только сложность задач с порогом 80%. При прежнем темпе к концу 2027 года прошлый максимум занимает менее 7% высоты."></canvas>
+            <figcaption>За единицу взят IV квартал 2024&nbsp;года. Пунктир показывает, что&nbsp;получилось&nbsp;бы к&nbsp;концу 2027-го при прежнем темпе роста.</figcaption>
+            <button type="button" class="replay"><svg><use href="#repeat"/></svg>Повторить анимацию</button>
+          </figure>
+          <div class="following">
+            <p>До середины 2026-го число отправок на&nbsp;GitHub выросло в&nbsp;2,4&nbsp;раза. Оранжевая линия взлетела в <strong>26&nbsp;раз</strong>. Это те самые задачи с&nbsp;вероятностью успеха 80%. В&nbsp;начале графика человеку нужно было на&nbsp;них семь минут, в&nbsp;конце&nbsp;— чуть больше трёх часов.</p>
+            <p>Теперь продлим только эту линию до&nbsp;конца 2027&nbsp;года и&nbsp;отодвинем камеру. Вчерашняя вершина почти слилась с&nbsp;горизонтальной осью. Все измерения остались на&nbsp;месте. Изменилось лишь то, сколько будущего мы позволили себе дорисовать.</p>
+            <button class="source" data-method="projection">Как устроена шкала</button>
+          </div>
+        </div>
+        <div id="future" class="passage">
+          <div class="opening">
+            <h3 id="futureTitle">Когда машине можно будет поручить работу на&nbsp;неделю?</h3>
+            <p>Если сохранить последний годовой темп, к&nbsp;концу 2027-го получится задача, на&nbsp;которую человеку понадобилось&nbsp;бы <strong>48&nbsp;часов работы</strong>. Это шесть восьмичасовых дней. Представьте, что&nbsp;в понедельник вы поручаете машине работу на&nbsp;всю неделю и&nbsp;ещё один день.</p>
+          </div>
+          <figure class="choices">
+            <div class="readout"><output id="result" aria-live="polite">≈ 48 ч</output><span>понадобилось&nbsp;бы человеку на&nbsp;задачу, которую ИИ решил&nbsp;бы с&nbsp;вероятностью 80%</span></div>
+            <canvas role="img" aria-label="Сравнение сценариев сложности задачи в часах человека"></canvas>
+            <div id="options" role="group" aria-label="Скорость роста сложности задач">
+              <button data-speed="0" aria-pressed="false">Без роста</button>
+              <button data-speed="1" aria-pressed="false">Вдвое медленнее</button>
+              <button data-speed="2" aria-pressed="true">Тот же темп</button>
+            </div>
+            <figcaption id="caution" aria-live="polite"></figcaption>
+          </figure>
+          <div class="following">
+            <p>В&nbsp;этом расчёте есть два подвоха. Во-первых, мы ничего не&nbsp;сказали о&nbsp;том, когда машина вернёт результат. Во-вторых, в&nbsp;старом тесте METR уже после 16&nbsp;часов оценка становится ненадёжной. Тест перестали обновлять.</p>
+            <p>Попробуйте замедлить рост вдвое. Вместо шести дней остаётся полтора. Именно поэтому свои ставки на&nbsp;2027&nbsp;год я&nbsp;делаю по&nbsp;другим показателям. У&nbsp;них есть шанс пройти проверку реальностью.</p>
+            <a class="source" id="outlook" href="#predictions">Все пять прогнозов на&nbsp;2027&nbsp;год</a>
+          </div>
+        </div>
+        <div id="predictions" class="prose">
+          <h3 id="predictTitle">Пять прогнозов, которые можно проверить</h3>
+          <p>Я&nbsp;жду, что в&nbsp;2027-м машины будут брать на&nbsp;себя всё более длинные задания. Люди заметят это по&nbsp;тому, сколько работы им&nbsp;придётся проверять. А&nbsp;время в&nbsp;чате с&nbsp;ИИ при этом может почти не&nbsp;измениться.</p>
+          <p class="issue">Прогноз от 31 декабря 2026 года</p>
       <div id="bets">
         <a href="#bet-index"><span>Индекс в ноябре</span><strong>175–185</strong></a>
         <a href="#bet-power"><span>Мощность в декабре</span><strong>свыше 30 млн H100</strong></a>
@@ -289,7 +379,7 @@
       <h3 id="bet-power">2. Новые серверы успеют подключить</h3>
       <p>В&nbsp;декабре у&nbsp;площадок из&nbsp;базы Epoch AI было 19,7&nbsp;млн эквивалентов H100. В&nbsp;планах на&nbsp;конец 2027-го&nbsp;— 39,2&nbsp;млн. Я&nbsp;жду <strong>больше 30&nbsp;млн</strong>. Чтобы перейти эту отметку, хватит примерно 53% запланированной прибавки.</p>
       <div class="sim">
-        <label for="build">Доля прироста, которую успеют ввести <output id="complete" for="build">75%</output></label>
+        <label for="build">Какая доля новых мощностей заработает в срок? <output id="complete" for="build">75%</output></label>
         <input id="build" type="range" min="0" max="100" step="1" value="75">
         <div><output id="capacity" for="build" aria-live="polite"></output><span>млн эквивалентов H100</span></div>
       </div>
@@ -299,18 +389,49 @@
       <p>Мой прогноз на&nbsp;те&nbsp;же три месяца 2027-го — <strong>больше 500&nbsp;млн отправок</strong>. Рост может замедлиться вчетверо. Чтобы перейти эту отметку, хватит прибавки в&nbsp;23% за&nbsp;год против прежних 95%.</p>
       <p><small>Проверить можно по&nbsp;данным <a href="https://innovationgraph.github.com/global-metrics/git-pushes" target="_blank" rel="noopener noreferrer">GitHub Innovation Graph ↗</a>. Счётчик учитывает и&nbsp;правки, сделанные без ИИ.</small></p>
       <h3 id="bet-hours">4. Меньше 48&nbsp;минут за&nbsp;рабочий день</h3>
-      <p>Представьте, что за&nbsp;пять минут вы описали ИИ ошибку и&nbsp;ушли на&nbsp;совещание. Пока вас не&nbsp;было, он нашёл причину, исправил код и&nbsp;отправил правку. На&nbsp;GitHub появилась ещё одна запись. Вы провели с&nbsp;ИИ всего пять минут.</p>
+
       <p>По&nbsp;моей оценке, в&nbsp;последнем квартале 2027&nbsp;года на&nbsp;работу с&nbsp;генеративным ИИ в&nbsp;США придётся <strong>меньше 10% рабочего времени</strong>. Десятая часть восьмичасового дня — это 48&nbsp;минут.</p>
       <p>Чтобы перейти эту черту, доля должна более чем удвоиться с&nbsp;нынешних 4,7%. За&nbsp;два года наблюдений она ни&nbsp;разу не&nbsp;поднималась выше 6,3%.</p>
       <p><small>Сверим с&nbsp;<a href="https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL" target="_blank" rel="noopener noreferrer">опросом работающих американцев ↗</a>. Людей спрашивают, сколько времени они сами пользовались ИИ.</small></p>
       <h3 id="bet-courts">5. Судьи увидят ещё больше выдуманных ссылок</h3>
-      <p>Моя ставка&nbsp;— <strong>свыше 1&nbsp;500 решений</strong> с&nbsp;января по&nbsp;сентябрь 2027-го. Против нынешних 1&nbsp;325 достаточно прибавки чуть больше 13%. Документов с&nbsp;ИИ может стать так много, что до&nbsp;суда дойдёт больше выдумок, даже если на&nbsp;каждую тысячу документов ошибок станет меньше.</p>
-      <p>Это самая рискованная ставка. В&nbsp;первых трёх кварталах 2026-го число решений снижалось. Если оно останется на&nbsp;уровне III&nbsp;квартала, за&nbsp;девять месяцев наберётся лишь 1&nbsp;179.</p>
-      <p><small>Сложим три квартала в&nbsp;<a href="https://singularity-index.org/api/v1/series?id=pilot_rulings" target="_blank" rel="noopener noreferrer">ряду по&nbsp;базе Шарлотена ↗</a>. Берём даты решений, включая случаи, когда суд обсуждал подозрение в&nbsp;использовании ИИ.</small></p>
-      <h3>Что изменит мой ответ</h3>
-      <p>Представьте, что все пять ставок сыграли. ИИ везде, а&nbsp;создание следующей модели всё ещё занимает год. Тогда мы угадали масштаб распространения ИИ, но&nbsp;пока ничего не&nbsp;узнали о&nbsp;самоускорении.</p>
-      <p>Я&nbsp;изменю вывод, если две независимые лаборатории покажут, что с&nbsp;каждым из&nbsp;двух следующих поколений ИИ они тратят всё меньше времени на&nbsp;сопоставимое улучшение, даже с&nbsp;поправкой на&nbsp;число сотрудников и&nbsp;вычисления. Особенно важно узнать, какую часть экономии дала сама предыдущая модель.</p>
-      <p><small>Сверим все пять прогнозов 30&nbsp;июня 2028&nbsp;года, чтобы учесть задержки публикаций. Используем доступную на&nbsp;эту дату версию данных. Если ряд закроют, нужный период не&nbsp;выйдет или определение существенно изменится, оставим этот прогноз без оценки.</small></p>
+      <p>Моя ставка&nbsp;— <strong>свыше 1&nbsp;500 решений</strong> с&nbsp;января по&nbsp;сентябрь 2027-го. За&nbsp;те&nbsp;же девять месяцев 2026-го в&nbsp;базе 1&nbsp;325 решений. Беру три квартала, чтобы не&nbsp;опираться на&nbsp;неполный декабрь. Для прогноза хватит прибавки чуть больше 13%. Документов с&nbsp;ИИ может стать так много, что до&nbsp;суда дойдёт больше выдумок, даже если на&nbsp;каждую тысячу документов ошибок станет меньше.</p>
+      <p>Это самая рискованная ставка. В&nbsp;первых трёх кварталах 2026-го число решений снижалось. Если оно останется на&nbsp;уровне III&nbsp;квартала, за&nbsp;девять месяцев наберётся лишь 1&nbsp;176.</p>
+      <p><small>Сложим три квартала в&nbsp;<a href="https://www.damiencharlotin.com/hallucinations/" target="_blank" rel="noopener noreferrer">базе Шарлотена ↗</a>. Берём даты решений, включая случаи, когда суд обсуждал подозрение в&nbsp;использовании ИИ.</small></p>
+          <p><small>Сверим все пять прогнозов 30&nbsp;июня 2028&nbsp;года, чтобы учесть задержки публикаций. Используем доступную на&nbsp;эту дату версию данных. Если ряд закроют, нужный период не&nbsp;выйдет или определение существенно изменится, оставим этот прогноз без оценки.</small></p>
+        </div>
+      </section>
+      <div id="answer" class="prose">
+        <h2>Так мы уже в точке сингулярности?</h2>
+        <p>Вспомните девять имён на&nbsp;первой странице статьи о&nbsp;гипотезе Эрдёша. По&nbsp;списку авторов трудно догадаться, кому пришла в&nbsp;голову решающая идея. В&nbsp;этот раз машина предложила идею, а&nbsp;люди доказали коллегам, что она работает. Мы уже делим с&nbsp;ИИ самую творческую часть исследования. В&nbsp;том смысле, который вкладывает в&nbsp;это слово Депью, <strong>сингулярность уже началась</strong>.</p>
+        <p>Но&nbsp;если под сингулярностью понимать момент, когда каждое поколение ИИ всё быстрее создаёт следующее и&nbsp;люди перестают поспевать за&nbsp;переменами, <strong>такого вывода я&nbsp;пока сделать не&nbsp;могу</strong>. Даже если все пять прогнозов сбудутся, у&nbsp;нас останется вопрос о&nbsp;причине ускорения.</p>
+        <p>Вот что изменило&nbsp;бы мой ответ. Две независимые команды покажут, что с&nbsp;помощью одной модели они сократили время разработки следующей. Потом с&nbsp;её помощью сократят его ещё раз. При этом у&nbsp;них сопоставимые команды, оборудование и&nbsp;задачи.</p>
+        <p>Поэтому в&nbsp;2027-м, читая новость о&nbsp;выходе очередной модели, я&nbsp;буду искать в&nbsp;ней одну деталь. <strong>Сколько времени её создателям сэкономила предыдущая?</strong></p>
+        <div class="ending"><a class="source" href="#cover">К началу статьи</a><button type="button" data-method="top" class="source">Источники и методика</button></div>
+      </div>
+    </article>
+  </main>
+  <dialog id="ledger" aria-labelledby="ledgerTitle">
+    <div class="bar"><h2 id="ledgerTitle">Содержание</h2><button class="circle close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <article id="contents"></article>
+  </dialog>
+  <dialog id="method" aria-labelledby="methodTitle">
+    <div class="bar"><h2 id="methodTitle">Источники и методика</h2><button class="circle close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <article id="details"></article>
+  </dialog>
+  <dialog id="erdos" aria-labelledby="erdosTitle">
+    <div class="bar"><h2 id="erdosTitle">Что предположил Эрдёш</h2><button class="circle close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <article tabindex="0">
+      <p>Расставьте на&nbsp;листе несколько точек. Соедините все пары, между которыми ровно один сантиметр. Как расположить точки, чтобы получилось как можно больше таких отрезков?</p>
+      <svg class="geometry" viewBox="0 0 390 132" role="img" aria-label="Слева квадрат с четырьмя единичными отрезками. Справа ромб с пятью, включая короткую диагональ.">
+        <g stroke="#8fcfff"><path d="M57 9h86v86H57z"/><g fill="#8fcfff"><circle cx="57" cy="9" r="3.5"/><circle cx="143" cy="9" r="3.5"/><circle cx="143" cy="95" r="3.5"/><circle cx="57" cy="95" r="3.5"/></g></g>
+        <g stroke="#ffb481"><path d="M269 15h86l-43 74.478h-86zM269 15l43 74.478"/><g fill="#ffb481"><circle cx="269" cy="15" r="3.5"/><circle cx="355" cy="15" r="3.5"/><circle cx="312" cy="89.478" r="3.5"/><circle cx="226" cy="89.478" r="3.5"/></g></g>
+        <g fill="#fffaf6" stroke="none" text-anchor="middle" font-size="15"><text x="100" y="124">4 отрезка</text><text x="290" y="124">5 отрезков</text></g>
+      </svg>
+      <p>На рисунке точек поровну. Справа одна из&nbsp;диагоналей тоже равна стороне, поэтому отрезков на&nbsp;один больше.</p>
+      <p>Пал Эрдёш предположил, что с&nbsp;увеличением числа точек максимальное число таких отрезков растёт лишь чуть быстрее числа самих точек. Он&nbsp;дал слову «чуть» точный смысл.</p>
+      <p>Пусть точек <i>n</i>. Возьмите любую степень больше единицы, хоть 1,01, хоть 1,0001. По&nbsp;гипотезе, начиная с&nbsp;некоторого <i>n</i> число отрезков всегда будет меньше <i>n</i> в&nbsp;этой степени. Для каждой степени свой порог.</p>
+      <p>Модель OpenAI нашла такую степень и&nbsp;способ строить сколь угодно большие наборы точек, для которых эта граница нарушается.</p>
+      <p><a href="https://arxiv.org/abs/2605.20695" target="_blank" rel="noopener noreferrer">Проверка девяти математиков, май 2026&nbsp;года ↗</a></p>
     </article>
   </dialog>
   <dialog id="sharing" aria-labelledby="shareTitle">

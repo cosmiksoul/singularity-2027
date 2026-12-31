@@ -42,39 +42,60 @@ def check_page(p, w, h):
         p.locator(selector).click()
     def visible(selector):
         p.wait_for_selector(selector, state='visible')
-    assert p.goto(base+'#pulse', wait_until='networkidle').status == 200
-    visible('#pulse')
-    assert p.locator('#length').inner_text()=='03:51'
-    assert p.locator('#track .tick').count()==16
-    assert p.locator('#contents .jump').count()==16
+    def at_anchor(selector):
+        p.wait_for_function("""s => {
+           const y=document.querySelector(s).getBoundingClientRect().top
+           return y>=document.querySelector('header').getBoundingClientRect().bottom-1
+              && y<=innerHeight*.42
+        }""",arg=selector)
+    assert p.goto(base+'#pulse',wait_until='networkidle').status == 200
+    p.evaluate('document.fonts.ready')
+    at_anchor('#pulse')
+    assert p.locator('#story .chapter').count()==5
+    assert p.locator('#contents h3').count()==5
+    assert p.locator('#contents .jump').count()==18
+    assert p.locator('.timeline li').count()==8
+    assert p.locator('#story figure canvas').count()==15
     assert p.locator('meta[property="og:image"]').get_attribute('content').endswith('assets/share.jpg')
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),w
+    assert p.evaluate('document.documentElement.scrollHeight > innerHeight*8')
     click('.brand')
-    visible('#cover')
+    assert p.evaluate('scrollY')<=1
     snap('cover')
+    click('.noteref')
+    visible('#erdos')
+    assert p.locator('.geometry').bounding_box()['width']>200
+    assert '1,0001' in p.locator('#erdos').inner_text()
+    p.keyboard.press('Escape')
+    assert p.locator('.noteref').evaluate('e=>document.activeElement===e')
     click('#start')
-    click('#toggle')
-    assert p.locator('#toggle').get_attribute('aria-label')=='Продолжить показ'
-    for i in range(1,16):
-        scene=p.locator('section:not([hidden])')
-        name=scene.get_attribute('id')
-        assert p.url.endswith('#'+name)
-        assert p.locator('body').get_attribute('data-chapter')==str(i)
-        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1 && document.documentElement.scrollHeight <= innerHeight+1')
-        assert p.evaluate("""() => {
-          const box = s => document.querySelector(s).getBoundingClientRect()
-          const copy=box('section:not([hidden]) .copy')
-          return copy.top>=box('header').bottom-1 && copy.bottom<=box('nav').top+1 &&
-            box('section:not([hidden]) canvas').height>=90
-        }"""), (w,name)
-        if name in ['pulse','basket','compute','math','errors','breach','limit','forecast','future']:
+    at_anchor('#year')
+    snap('year')
+    click('#chapters')
+    snap('ledger')
+    click('#contents [href="#math"]')
+    at_anchor('#math')
+    assert not p.locator('dialog[open]').count()
+    for passage in p.locator('.passage').all():
+        name=passage.get_attribute('id')
+        figure=passage.locator('figure')
+        figure.evaluate("e=>e.scrollIntoView({block:'center'})")
+        p.wait_for_function("""id=>{
+            const c=document.querySelector('#'+id+' canvas')
+            return c.height>150 && c.width>=245 &&
+              c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)
+        }""",arg=name)
+        assert figure.evaluate("""e=>e.scrollWidth<=e.clientWidth+1 &&
+            e.getBoundingClientRect().bottom<=innerHeight+1"""),(name,w,figure.bounding_box())
+        if name in ['pulse','basket','loop','compute','math','errors','breach','limit','forecast','future','zoom']:
             snap(name)
-        if i==15: break
-        if w in [390,943]:
-            key=scene.locator('.source').get_attribute('data-method')
-            scene.locator('.source').click()
+        button=passage.locator('[data-method]')
+        if w in [390,943] and button.count():
+            key=button.get_attribute('data-method')
+            button.click()
             visible('#method')
-            assert 40<p.locator('#'+key).bounding_box()['y']<h*.48,key
-            assert p.locator('#details').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+            assert 40<p.locator('#'+key).bounding_box()['y']<h*.48,(key,w,p.locator('#'+key).bounding_box())
+            assert p.locator('#details').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(key,w)
             if name=='basket':
                 assert p.locator('#mix output').inner_text()=='19,9%'
                 snap('groups')
@@ -83,48 +104,39 @@ def check_page(p, w, h):
                 click('#mix button')
                 assert p.locator('#mix output').inner_text()=='19,9%'
             click('#method .close')
-        click('#next')
     for i,expected in [(2,'≈ 48 ч'),(0,'≈ 3 ч'),(1,'≈ 12 ч')]:
         click(f'[data-speed="{i}"]')
         assert p.locator('#result').inner_text()==expected
     click('#outlook')
-    visible('#predictions')
+    at_anchor('#predictions')
     snap('forecasts')
-    assert p.locator('#predictions article').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
     for a in p.locator('#bets a').all():
         dest=a.get_attribute('href')
         a.click()
-        assert p.locator(dest).bounding_box()['y']<h*.5
+        at_anchor(dest)
     click('#bets a[href="#bet-power"]')
     p.locator('#build').focus()
     for key,val in [('Home','19,7'),('End','39,2')]:
         p.keyboard.press(key)
         assert p.locator('#capacity').inner_text()==val
-    click('#predictions .close')
     click('.info')
-    p.locator('#method [aria-controls="predictions"]').last.click()
-    visible('#predictions')
-    click('#predictions .close')
-    click('#method .close')
+    p.locator('#method [href="#predictions"]').last.click()
+    at_anchor('#predictions')
+    assert not p.locator('dialog[open]').count()
     click('#chapters')
-    snap('ledger')
-    p.locator('#contents .jump').nth(6).click()
-    visible('#math')
-    click('#prev')
-    visible('#task')
+    click('#contents [href="#answer"]')
+    p.wait_for_function("document.querySelector('#answer h2').getBoundingClientRect().top<innerHeight")
     p.keyboard.press('End')
-    visible('#future')
-    click('#next')
-    visible('#cover')
+    p.wait_for_function('Math.abs(innerHeight+scrollY-document.documentElement.scrollHeight)<2')
+    click('#answer a[href="#cover"]')
+    assert p.evaluate('scrollY')<=1
     if w==1440:
         click('.share')
         p.wait_for_function('document.querySelector("#sharing img").naturalWidth === 1200')
         assert p.locator('#sharing img').evaluate('el=>el.naturalHeight')==630
         click('#sharing .close')
     p.goto(base+'#predictions')
-    visible('#predictions')
-    click('#predictions .close')
-    visible('#future')
+    at_anchor('#predictions')
     assert not errors,errors
     print(mode, w, h, 'passed',flush=True)
 
@@ -145,36 +157,26 @@ def check_assets(p):
         print(rel, 'matches',flush=True)
 
 
-def autoplay(browser):
+def animation(browser):
     p=open_page(browser,943,880)
     p.emulate_media(reduced_motion='no-preference')
-    # Advance only the local film's animation clock in 200 ms steps.
-    p.add_init_script("""let queue=[], t=0
-        window.requestAnimationFrame=cb=>queue.push(cb)
-        window.advance=(steps)=>{for(let i=0;i<steps;i++){
-          t+=200
-          const batch=queue.splice(0)
-          for(const callback of batch)callback(t)
-        }}""")
-    p.goto(base,wait_until='networkidle')
-    p.evaluate("document.getElementById('start').click();advance(2)")
-    seen=[]
-    for i in range(15):
-        p.evaluate("advance(28)")
-        name=p.locator('section:not([hidden])').get_attribute('id')
-        seen.append(name)
-        if name=='future':break
-        if name=='zoom':
-            for j in range(3):
-                p.screenshot(path=shot/f'autonew-{j}.png')
-                p.evaluate('advance(30)')
-        p.evaluate("""id=>{for(let i=0;i<110;i++){
-          if(document.querySelector('section:not([hidden])').id!==id)break
-          advance(1)
-        }}""",name)
-    assert seen==p.locator('main section').evaluate_all('els=>els.slice(1).map(s=>s.id)'),seen
+    p.goto(base+'#zoom',wait_until='networkidle')
+    canvas=p.locator('#zoom canvas')
+    p.locator('.replay').click()
+    start=p.evaluate('scrollY')
+    frame=canvas.evaluate('e=>e.toDataURL()')
+    p.wait_for_timeout(650)
+    assert canvas.evaluate('e=>e.toDataURL()')!=frame
+    p.wait_for_timeout(11600)
+    assert p.evaluate('scrollY')==start
+    end=canvas.evaluate('e=>e.toDataURL()')
+    p.locator('.replay').click()
+    p.wait_for_timeout(370)
+    assert canvas.evaluate('e=>e.toDataURL()')!=end
+    p.mouse.wheel(0,431)
+    p.wait_for_function('y=>scrollY>y+50',arg=start)
     assert not errors,errors
-    print('Full autoplay, 15 scenes after the cover passed',flush=True)
+    print('Charts animate, replay and leave scrolling to the reader',flush=True)
     p.close()
 
 
@@ -189,5 +191,5 @@ if __name__=='__main__':
             check_page(page,width,height)
             page.close()
         if not live:
-            autoplay(browser)
+            animation(browser)
         browser.close()

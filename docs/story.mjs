@@ -7,39 +7,6 @@ import {wireBreakdown} from './notes.mjs'
 
 const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
-const parts = [
-  ['Гипотеза',[
-    ['cover','Мы уже в точке сингулярности?', 'Начало'],
-    ['pulse','Мир после ChatGPT', '+26 пунктов'],
-    ['basket','Что осталось после пересчёта', '+13,7%']
-  ]],
-  ['Цена гонки',[
-    ['compute','Сколько нужно чипов', '19,7 млн H100'],
-    ['scale','Счёт Alphabet и правки на GitHub', '51 млрд $']
-  ]],
-  ['Что получили',[
-    ['task','С чем ИИ справляется сам', '3 ч при 80%'],
-    ['math','Гипотеза Эрдёша', '80 лет']
-  ]],
-  ['Чем рискуем',[
-    ['errors','Выдуманные дела в суде', '1 325 решений'],
-    ['breach','Когда ИИ выходит за рамки задания', 'Июль 2026']
-  ]],
-  ['Проверка',[
-    ['work','ИИ в рабочем дне', '23 минуты'],
-    ['loop','ИИ создаёт следующий ИИ', '×1,9'],
-    ['limit','Два вида роста', 'Модель роста'],
-    ['check','Прогноз задним числом', 'Промах в 2,9 раза']
-  ]],
-  ['Прогноз',[
-    ['forecast','Куда придёт индекс', '≈ 180 пунктов'],
-    ['zoom','Шесть кривых на одной шкале', '2024–2027'],
-    ['future','Так мы уже там?', 'Три сценария']
-  ]]
-]
-const menu=parts.flatMap(([,items])=>items)
-const scenes=menu.map(([id])=>document.getElementById(id))
-const lengths=[0,16,17,17,15,15,18,16,16,14,17,18,13,18,21,0]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const link=$('link[rel=canonical]').href
 const [records,snapshot]=await Promise.all(['horizons','evidence'].map(name=>
@@ -48,125 +15,65 @@ const data={...calculate(records), ...analyze(snapshot)}
 writeMethods($('#details'),data)
 wireBreakdown($('#mix'),data.groups)
 const sky=makeSky()
-const buttons=[], jumps=[]
-for(const [part,items] of parts){
-  const block=document.createElement('div')
-  block.className='part'
-  block.style.flex=items.length+' 1 0'
-  const name=document.createElement('span')
-  name.textContent=part
-  block.append(name)
-  $('#track').append(block)
-  const title=document.createElement('h3')
-  title.textContent=part
-  $('#contents').append(title)
-  for(const [id,title,value] of items){
-    const i=buttons.length
-    const el=document.createElement('button')
-    el.type='button';el.className='tick';el.setAttribute('aria-label',(i+1)+'. '+title)
-    el.title=title
-    el.innerHTML='<i></i>'
-    el.addEventListener('click',()=>go(i))
-    block.append(el)
-    buttons.push(el)
-    const jump=document.createElement('button')
-    jump.className='jump'
-    jump.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small><span>'+title+'</span><b>'+value+'</b>'
-    jump.addEventListener('click',()=>{$('#ledger').close();go(i)})
-    jumps.push(jump)
-    $('#contents').append(jump)
-  }
+
+const contents=$('#contents')
+const jumps=[]
+function addJump(target){
+  const a=document.createElement('a')
+  a.className='jump'
+  a.href='#'+target.id
+  const n=document.createElement('small')
+  n.textContent=String(jumps.length+1).padStart(2,'0')
+  a.append(n, target.querySelector('h2,h3').textContent)
+  contents.append(a)
+  jumps.push({target,a})
 }
+for(const chapter of all('.chapter')){
+  const heading=document.createElement('h3')
+  heading.textContent=chapter.dataset.part
+  contents.append(heading)
+  if(chapter.id==='year')addJump(chapter)
+  for(const item of chapter.querySelectorAll('.passage,.prose'))addJump(item)
+}
+addJump($('#answer'))
 $('#chapters').addEventListener('click',()=>{
+  let selected=jumps[0]
+  for(const row of jumps){
+    if(row.target.getBoundingClientRect().top<=innerHeight*.38)selected=row
+    row.a.removeAttribute('aria-current')
+    row.a.classList.remove('chosen')
+  }
+  selected.a.setAttribute('aria-current','location')
+  selected.a.classList.add('chosen')
   $('#ledger').showModal()
-  const pane=$('#contents')
-  pane.scrollTop=jumps[chapter].offsetTop-pane.offsetTop-pane.clientHeight*.38
+  contents.scrollTop=selected.a.offsetTop-contents.offsetTop-contents.clientHeight*.38
 })
-$('#total').textContent=scenes.length
-let chapter=0,elapsed=0,auto=false,still=false,graph=null,frame=0,last,ambient=0
-let zoomStep=-1,preset=2,speed=1,toSpeed=1,fromSpeed=1,sliderTime=0
-const toggle=$('#toggle'), end=scenes.length-1
-const runTime=lengths.reduce((x,y)=>x+y)
-$('#length').textContent=String(Math.floor(runTime/60)).padStart(2,'0')+':'+String(runTime%60).padStart(2,'0')
-function action(button,icon,title){
-  button.querySelector('use').setAttribute('href','#'+icon)
-  button.setAttribute('aria-label',title);button.title=title
+for(const a of all('dialog a[href^="#"]')){
+  a.addEventListener('click',()=>a.closest('dialog').close())
 }
-function updateButtons(){
-  toggle.hidden=chapter===0
-  $('#prev').disabled=chapter===0
-  action(toggle,auto?'pause':'play',auto?'Пауза':chapter===end?'Смотреть сначала':'Продолжить показ')
-  action($('#next'),chapter===end?'repeat':'right',chapter===end?'В начало':'Далее')
-  $('#number').textContent=String(chapter+1).padStart(2,'0')
-  $('#position').textContent=$('#number').textContent+' / '+scenes.length
-  buttons.forEach((b,i)=>{
-    jumps[i].classList.toggle('chosen',i===chapter)
-    if(i===chapter)jumps[i].setAttribute('aria-current','step')
-    else jumps[i].removeAttribute('aria-current')
-    b.classList.toggle('now',i===chapter)
-    b.classList.toggle('past',i<chapter)
-    if(i===chapter)b.setAttribute('aria-current','step')
-    else b.removeAttribute('aria-current')
-    b.style.setProperty('--part',i<=chapter?1:0)
-  })
-  all('.part').forEach(part=>part.classList.toggle('current',!!part.querySelector('.now')))
+$('.noteref').addEventListener('click',()=>{
+  $('#erdos').showModal()
+  $('#erdos article').scrollTop=0
+})
+
+const header=$('header'), progress=$('#reading i')
+function updateProgress(){
+  const length=document.documentElement.scrollHeight-innerHeight
+  const ratio=Math.max(0,Math.min(1,scrollY/Math.max(1,length)))
+  progress.style.transform='scaleX('+ratio+')'
+  header.classList.toggle('scrolled',scrollY>35)
 }
-function go(i,play=false){
-  if(i<0||i>end)return
-  const wasFocused=scenes[chapter].contains(document.activeElement)
-  chapter=i
-  auto=play&&chapter>0&&chapter<end
-  still=false;elapsed=0;last=undefined;zoomStep=-1
-  scenes.forEach((el,k)=>el.hidden=i!==k)
-  document.body.dataset.chapter=i
-  $('#announcement').textContent=(i+1)+' из '+scenes.length+'. '+menu[i][1]
-  if(location.hash || chapter) {
-    const hash=chapter?'#'+scenes[i].id:''
-    if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)
-  }
-  graph=chapter?chart(scenes[chapter].querySelector('canvas'),data):null
-  updateButtons()
-  if(chapter===end)setPreset(preset,false)
-  if(wasFocused) (chapter?toggle:$('#start')).focus({preventScroll:true})
-  render(0)
-  wake()
-}
-function play(){
-  if(!chapter||chapter===end)return go(1,true)
-  auto=!auto;still=!auto
-  if(auto&&elapsed>=lengths[chapter]-.4)elapsed=0
-  last=undefined
-  updateButtons();wake()
-}
-const zoomText=[
- ['Как сравнить часы и доллары?','Примем уровень конца 2024 года за единицу. Если линия дошла до двух, показатель удвоился.','Сейчас у каждого графика своя шкала. Сведём их вместе.'],
- ['От семи минут до трёх часов','За полтора года ИИ перешёл к задачам, на которые человеку нужно в 26 раз больше времени. За тот же срок код на GitHub стали публиковать в 2,4 раза чаще.','Оранжевая линия — задачи, с которыми ИИ справляется в четырёх случаях из пяти.'],
- ['А если мы ещё в самом начале?','Продлим оранжевую линию до конца 2027 года. При прежнем темпе получится задача на шесть рабочих дней. Посмотрите, как близко к нулю оказалась сегодняшняя вершина.','Пунктир — сценарий, в котором сложность задач растёт в 6,2 раза за год.']
-]
-function zoomTextAt(t){
-  const step=t<5.8?0:t<13?1:2
-  if(zoomStep!==step){
-    $('#zoomTitle').textContent=zoomText[step][0]
-    $('#zoomBody').textContent=zoomText[step][1]
-    $('#zoomNote').textContent=zoomText[step][2]
-    zoomStep=step
-  }
-  $('#zoom .copy').classList.toggle('changing',!reduce.matches&&((t>5.45&&t<5.83)||(t>12.65&&t<13.03)))
-}
-function render(dt){
-  if(chapter===0){
-    ambient+=dt
-    sky.draw(reduce.matches?0:ambient)
-    return
-  }
-  if(chapter===end){
-    sliderTime=Math.min(1,sliderTime+dt/.6)
-    speed=fromSpeed+(toSpeed-fromSpeed)*(sliderTime**2*(3-2*sliderTime))
-  }
-  const time=reduce.matches?lengths[chapter]:elapsed
-  if(scenes[chapter].id==='zoom')zoomTextAt(time)
-  graph.draw(scenes[chapter].id,time,speed)
-  if(auto||still)buttons[chapter].style.setProperty('--part',Math.max(.035,elapsed/lengths[chapter]))
+window.addEventListener('scroll',updateProgress,{passive:true})
+updateProgress()
+
+// Let the reader control the page. Only the figures have a clock.
+let frame=0,last,ambient=0,speed=1,toSpeed=1,fromSpeed=1,sliderTime=1
+const charts=new Map()
+const visible=new Set()
+for(const figure of all('.passage figure')){
+  const id=figure.parentElement.id
+  charts.set(figure,{id,time:0,duration:id==='zoom'?17:9,dirty:true,
+    graph:null,canvas:figure.querySelector('canvas')})
 }
 function wake(){
   if(!frame&&!document.hidden&&!$('dialog[open]'))frame=requestAnimationFrame(tick)
@@ -174,16 +81,65 @@ function wake(){
 function tick(timestamp){
   frame=0
   if(document.hidden||$('dialog[open]'))return
-  const dt=last===undefined?0:Math.min(.2,(timestamp-last)/1000)
-  last=timestamp
-  if(!still)elapsed=Math.min(elapsed+dt,lengths[chapter])
-  if(auto&&elapsed>=lengths[chapter])return go(chapter+1,true)
-  render(dt)
-  if(auto||(!reduce.matches&&!still&&(chapter===0||elapsed<lengths[chapter]||sliderTime<1&&chapter===end)))wake()
+  const dt=last===undefined?0:Math.min(.15,(timestamp-last)/1000)
+  let playing=false
+  for(const node of visible){
+    if(node.id==='cover'){
+      ambient+=dt
+      sky.draw(reduce.matches?0:ambient)
+      if(!reduce.matches)playing=true
+      continue
+    }
+    const row=charts.get(node)
+    if(!row.graph)row.graph=chart(row.canvas,data)
+    if((reduce.matches&&!row.replay)||row.id==='future')row.time=row.duration
+    if(row.id==='future'&&sliderTime<1){
+      sliderTime=reduce.matches?1:Math.min(1,sliderTime+dt/.6)
+      speed=fromSpeed+(toSpeed-fromSpeed)*(sliderTime**2*(3-2*sliderTime))
+      row.dirty=true
+      if(sliderTime<1)playing=true
+    }
+    if(!row.dirty&&row.time>=row.duration)continue
+    row.time=Math.min(row.duration,row.time+dt*(row.id==='zoom'?1.5:2))
+    row.graph.draw(row.id,row.time,speed)
+    row.dirty=false
+    if(row.time<row.duration)playing=true
+  }
+  last=playing?timestamp:undefined
+  if(playing)wake()
 }
+const watching=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting,intersectionRatio} of entries){
+    if(isIntersecting && (target.id==='cover'||intersectionRatio>=.12)){
+      visible.add(target)
+      if(charts.has(target))charts.get(target).dirty=true
+    }else visible.delete(target)
+  }
+  wake()
+},{threshold:[0,.12]})
+watching.observe($('#cover'))
+for(const figure of charts.keys())watching.observe(figure)
+$('.replay').addEventListener('click',()=>{
+  const row=charts.get($('#zoom figure'))
+  row.time=0; row.replay=true; row.dirty=true
+  wake()
+})
+function resize(){
+  sky.resize()
+  for(const row of charts.values())row.dirty=true
+  updateProgress()
+  wake()
+}
+document.addEventListener('visibilitychange',()=>{last=undefined;wake()})
+window.addEventListener('resize',resize)
+reduce.addEventListener('change',resize)
+resize()
+document.fonts.ready.then(resize)
 function setPreset(which,animate=true){
-  preset=which;fromSpeed=speed;toSpeed=which/2
+  fromSpeed=speed;toSpeed=which/2
   sliderTime=animate&&!reduce.matches?0:1
+  if(sliderTime===1)speed=toSpeed
+  charts.get($('#future figure')).dirty=true
   last=undefined
   $('#result').textContent='≈ '+num(data.scenarios[which]/60,0)+' ч'
   $('#caution').textContent=[
@@ -195,59 +151,7 @@ function setPreset(which,animate=true){
   wake()
 }
 all('#options button').forEach((el,i)=>el.addEventListener('click',()=>setPreset(i)))
-$('#start').addEventListener('click',play)
-toggle.addEventListener('click',play)
-$('#prev').addEventListener('click',()=>go(chapter-1))
-$('#next').addEventListener('click',()=>go((chapter+1)%scenes.length))
-$('.brand').addEventListener('click',e=>{e.preventDefault();go(0)})
-document.addEventListener('keydown',e=>{
-  if($('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
-  if(e.code==='Space'&&!e.target.closest('button:not(#toggle):not(#start),a,input')){e.preventDefault();play()}
-  else if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(chapter+1)}
-  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(chapter-1)}
-  else if(e.key==='Home'){e.preventDefault();go(0)}
-  else if(e.key==='End'){e.preventDefault();go(end)}
-})
-let startTouch=null,wheelTime=-1000,total=0
-$('#film').addEventListener('touchstart',e=>{
-  startTouch=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null
-},{passive:true})
-$('#film').addEventListener('touchend',e=>{
-  if(!startTouch||e.touches.length)return
-  const dx=startTouch.clientX-e.changedTouches[0].clientX, dy=startTouch.clientY-e.changedTouches[0].clientY
-  const delta=Math.abs(dx)>Math.abs(dy)?dx:dy
-  if(Math.abs(delta)>58 && (delta===dx||document.documentElement.scrollHeight<=innerHeight+1))go(chapter+Math.sign(delta))
-  startTouch=null
-},{passive:true})
-window.addEventListener('wheel',e=>{
-  if(e.ctrlKey||$('dialog[open]')||document.documentElement.scrollHeight>innerHeight+1)return
-  const now=performance.now()
-  if(now-wheelTime>220)total=0
-  const previous=wheelTime
-  wheelTime=now
-  if(total===Infinity&&now-previous<220)return
-  total+=e.deltaY*(e.deltaMode===1?18:1)
-  if(Math.abs(total)>43){go(chapter+Math.sign(total));total=Infinity}
-},{passive:true})
-document.addEventListener('visibilitychange',()=>{last=undefined;wake()})
-function resize(){
-  sky.resize();graph?.resize();render(0);wake()
-}
-window.addEventListener('resize',resize)
-reduce.addEventListener('change',resize)
-document.fonts.ready.then(resize)
-function showPredictions(){
-  $('#predictions').showModal()
-  $('#predictions article').scrollTop=0
-}
-all('[aria-controls="predictions"]').forEach(button=>button.addEventListener('click',showPredictions))
-all('#bets a').forEach(a=>a.addEventListener('click',event=>{
-  event.preventDefault()
-  const heading=$(a.hash)
-  heading.tabIndex=-1
-  heading.focus({preventScroll:true})
-  heading.scrollIntoView({block:'start'})
-}))
+setPreset(2,false)
 function updateBuild(){
   const start=data.capacity[15].millions
   const gain=data.capacity[19].millions-start
@@ -290,14 +194,3 @@ $('#copyLink').addEventListener('click',async()=>{
     $('#copyLink span').textContent='Скопируйте ссылку ниже'
   }
 })
-function openChapter(){
-  if(location.hash==='#predictions'){
-    go(end)
-    showPredictions()
-    return
-  }
-  const index=scenes.findIndex(scene=>scene.id===location.hash.slice(1))
-  go(index<0?0:index)
-}
-window.addEventListener('hashchange',openChapter)
-openChapter()

@@ -155,7 +155,7 @@ export function chart(canvas, data) {
     }
     text('Новая модель',cx,font*1.15,peach,font*1.13,'center',540)
     text('Исследования',cx,H-font*1.15,blue,font*1.13,'center',540)
-    text('×'+num(1+.9*smooth(t/2.5)),cx,cy-scale*.09,ink,scale*.53,'center',530)
+    text('×'+num(1+1.17*smooth(t/2.5),2),cx,cy-scale*.09,ink,scale*.46,'center',530)
     const sub=Math.max(10,scale*.104)
     text('темп улучшения',cx,cy+scale*.31,muted,sub,'center')
     text('на тестах Anthropic',cx,cy+scale*.31+1.36*sub,muted,sub,'center')
