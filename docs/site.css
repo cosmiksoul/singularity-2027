@@ -165,6 +165,14 @@ figcaption{font-size:clamp(13px,1.04vw,15px);color:#b9b8c5;line-height:1.4;text-
 #story #predictions h3+p{margin-top:.75em}
 .ending{display:flex;flex-wrap:wrap;gap:0 2em;margin-top:1em}
 #answer{padding-bottom:max(110px,17vh)}
+#answer .conclusion{
+  --tone:var(--sand);
+  border-inline-start:2px solid var(--tone);padding:.56em 0 .56em 1em;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 8%,transparent),transparent 90%);
+  font-size:1.2em;line-height:1.42;letter-spacing:-.02em;color:var(--white)
+}
+#answer .conclusion+.conclusion{--tone:#8fcfff}
+#answer .conclusion strong{display:block;text-wrap:balance;color:var(--tone);font-weight:600}
 #answer p:last-of-type{font-size:1.26em;line-height:1.45;letter-spacing:-.025em}
 #answer p:last-of-type strong{color:var(--sand)}
 #bets{border-top:1px solid var(--border);margin-bottom:1.75em}
