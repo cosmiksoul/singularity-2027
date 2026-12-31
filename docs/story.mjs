@@ -203,4 +203,9 @@ $('#copyLink').addEventListener('click',async()=>{
     $('#copyLink span').textContent='Скопируйте ссылку ниже'
   }
 })
-go(0)
+function openChapter(){
+  const index=scenes.findIndex(scene=>scene.id===location.hash.slice(1))
+  go(index<0?0:index)
+}
+window.addEventListener('hashchange',openChapter)
+openChapter()

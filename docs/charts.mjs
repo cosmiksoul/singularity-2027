@@ -71,7 +71,7 @@ export function chart(canvas, data) {
     dot(x+4,y,color,3.8);text(name,x+15,y,ink,size)
   }
   function horizon(t){
-    const top=H*.21,base=H-font*2.25,x0=font*2.55,x1=W-font*2.55
+    const top=Math.max(H*.21,font*3.35),base=H-font*2.25,x0=font*2.55,x1=W-font*2.55
     const y=v=>base-(base-top)*v/18, x=i=>mix(x0,x1,i/6)
     label(0,font,blue,'Успех в 50% случаев')
     label(W*.51,font,peach,'Успех в 80% случаев')
@@ -85,7 +85,8 @@ export function chart(canvas, data) {
       const k=smooth((t-delay)/2.9)
       if(t<delay)continue
       series(pts,color,k,{base,nodes:true})
-      opacity((k-.79)*5,()=>text(duration(track.at(-1)),x1-9,pts.at(-1)[1]-font*1.13,color,font*1.23,'right',570))
+      const labelX=track===p80 && W<350 ? W-4 : x1-9
+      opacity((k-.79)*5,()=>text(duration(track.at(-1)),labelX,pts.at(-1)[1]-font*1.13,color,font*1.23,'right',570))
     }
   }
   function paired(t,pair) {
