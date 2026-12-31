@@ -35,6 +35,39 @@ def open_page(browser, w, h):
     return p
 
 
+def check_viewports(browser):
+    # Browser content area after tabs, bookmarks and taskbar, in CSS pixels.
+    sizes=[(1912,869),(1530,695),(1275,579),(1366,600),(1280,720),(1024,500),
+           (1440,900),(943,880),(768,620),(390,844),(375,812),(320,640),(320,568)]
+    p=open_page(browser,*sizes[0])
+    assert p.goto(base,wait_until='networkidle').status==200
+    p.evaluate('document.fonts.ready')
+    for w,h in sizes:
+        p.set_viewport_size(dict(width=w,height=h))
+        p.evaluate('window.scrollTo(0,0)')
+        p.wait_for_selector('header:not(.scrolled)')
+        bounds=p.evaluate("""() => {
+            const box=s=>document.querySelector(s).getBoundingClientRect()
+            return [box('.eyebrow').top-box('header').bottom,
+                    innerHeight-box('#start').bottom,
+                    document.documentElement.scrollWidth-innerWidth]
+        }""")
+        gap,space,overflow=bounds
+        assert gap>=6 and space>=12 and overflow<=1,(w,h,bounds)
+        if w in (1912,1275):
+            p.screenshot(path=shot/f'{mode}-{w}-cover.png')
+        p.locator('#future figure').evaluate("e=>e.scrollIntoView({block:'center'})")
+        p.wait_for_selector('header.scrolled')
+        assert p.locator('#future figure').evaluate("""e=>{
+            const r=e.getBoundingClientRect()
+            return r.top>=document.querySelector('header').getBoundingClientRect().bottom
+                   && r.bottom<=innerHeight
+        }"""),(w,h)
+    assert not errors,errors
+    print(mode, len(sizes), 'cover and scenario layouts passed',flush=True)
+    p.close()
+
+
 def check_page(p, w, h):
     def snap(name):
         p.screenshot(path=shot/f'{mode}-{w}-{name}.png')
@@ -191,6 +224,7 @@ if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     with sync_playwright() as ps:
         browser=ps.chromium.launch(channel='chrome',headless=True)
+        check_viewports(browser)
         for width,height in [(943,880),(390,844),(1440,900),(320,640)]:
             page=open_page(browser,width,height)
             if live and width==943:
