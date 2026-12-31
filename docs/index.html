@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090e">
+  <title>Мы уже в точке сингулярности? — Горизонт 2027</title>
+  <meta name="description" content="ИИ уже помогает создавать следующее поколение ИИ. Шесть графиков о 2026 годе и три сценария на 2027-й.">
+  <link rel="canonical" href="https://cosmiksoul.github.io/singularity-2027/">
+  <meta property="og:url" content="https://cosmiksoul.github.io/singularity-2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Мы уже в точке сингулярности?">
+  <meta property="og:description" content="Шесть графиков о том, как ИИ меняет мир. И что нас ждёт в 2027-м, если рост продолжится.">
+  <meta property="og:image" content="https://cosmiksoul.github.io/singularity-2027/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Горизонт 2027. Мы уже в точке сингулярности? Светящийся диск вокруг чёрной дыры.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Мы уже в точке сингулярности?">
+  <meta name="twitter:description" content="ИИ в 2026 году и три сценария на 2027-й. Интерактивная история в шести графиках.">
+  <meta name="twitter:image" content="https://cosmiksoul.github.io/singularity-2027/assets/share.jpg">
+  <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/onest-lat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="story.mjs"></script>
+</head>
+<body data-chapter="0">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.9a1.4 1.4 0 0 1 2.1-1.2l12 7.1a1.4 1.4 0 0 1 0 2.4l-12 7.1a1.4 1.4 0 0 1-2.1-1.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5v14Q8 17 12 20q4-3 10-1.5v-14Q16 3 12 6v14"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H4a1 1 0 0 0-1 1v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a1 1 0 0 0-1-1h-1"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4M7 11 4 14a4.25 4.25 0 0 0 6 6l3-3m4-4 3-3a4.25 4.25 0 0 0-6-6l-3 3"/></symbol>
+  </svg>
+  <div class="sky" aria-hidden="true">
+    <canvas id="stars"></canvas>
+    <div id="object">
+      <img src="assets/disk.webp" alt="" fetchpriority="high" width="3456" height="2304">
+      <canvas id="orbit"></canvas>
+    </div>
+    <div class="shade"></div>
+  </div>
+  <div id="film">
+    <header>
+      <a href="./" class="brand" aria-label="Горизонт 2027. В начало">
+        <img src="assets/orbit.svg" alt="" width="44" height="44"><span>Горизонт <b>2027</b></span>
+      </a>
+      <div class="actions">
+        <button class="info" aria-label="Источники и методика" data-method="top"><svg><use href="#book"/></svg><span>Источники</span></button>
+        <button class="share circle" aria-label="Поделиться" title="Поделиться"><svg><use href="#share"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <section id="cover" class="scene active" aria-labelledby="question">
+        <div class="intro">
+          <h1 id="question">Мы уже в точке<br>сингулярности?</h1>
+          <p>Как изменился ИИ за 2026 год и что нас ждёт в&nbsp;2027-м, если темп роста сохранится?</p>
+          <button class="primary" id="start"><svg><use href="#play"/></svg>Смотреть<span id="length">01:12</span></button>
+        </div>
+      </section>
+      <section id="task" class="scene" aria-labelledby="taskTitle" hidden>
+        <div class="copy">
+          <h2 id="taskTitle">Задача на&nbsp;17&nbsp;часов. Каковы шансы?</h2>
+          <p>Столько времени нужно <strong>человеку</strong> на&nbsp;задачу по&nbsp;программированию. Весной 2026&nbsp;года у&nbsp;ИИ на&nbsp;такой задаче шансы были примерно 50&nbsp;на&nbsp;50.</p>
+          <p>Поднимем планку до&nbsp;80% успеха. Остаётся задача на&nbsp;<strong class="accent">3&nbsp;часа 6&nbsp;минут</strong>.</p>
+          <button class="source" data-method="metr">METR · апрель 2026</button>
+        </div>
+        <figure>
+          <canvas role="img" aria-label="У Claude Mythos Preview ранней версии порогу успеха 50% соответствует задача на 17 часов 25 минут работы эксперта, а порогу 80% — на 3 часа 6 минут."></canvas>
+          <figcaption>В тесте METR оценки выше 16&nbsp;часов ненадёжны.</figcaption>
+        </figure>
+      </section>
+      <section id="scale" class="scene" aria-labelledby="capitalTitle" hidden>
+        <div class="copy">
+          <h2 id="capitalTitle">Вложения выросли вдвое</h2>
+          <p>За год квартальные капитальные затраты Alphabet выросли с&nbsp;24 до&nbsp;<strong>51&nbsp;млрд долларов</strong>. Среди крупных покупок — серверы для ИИ.</p>
+          <p>На GitHub почти вдвое чаще отправляли код в&nbsp;открытые проекты. Но&nbsp;одна отправка может изменить всего одну строку.</p>
+          <button class="source" data-method="capital">Alphabet и GitHub · 2026</button>
+        </div>
+        <figure>
+          <canvas role="img" aria-label="Капитальные затраты Alphabet за III квартал выросли на 114% к прошлому году. Во II квартале на GitHub было 408 миллионов публичных отправок кода, рост на 95%."></canvas>
+          <figcaption>Затраты всей Alphabet включают и&nbsp;проекты за&nbsp;пределами ИИ.</figcaption>
+        </figure>
+      </section>
+      <section id="work" class="scene" aria-labelledby="workTitle" hidden>
+        <div class="copy">
+          <h2 id="workTitle">А что изменилось на&nbsp;работе?</h2>
+          <p>Судя по&nbsp;опросу в&nbsp;США, доля рабочего времени с&nbsp;генеративным ИИ за&nbsp;год снизилась с&nbsp;5,6% до&nbsp;<strong class="accent">4,7%</strong>.</p>
+          <p>Выпуск за&nbsp;час вырос на&nbsp;<strong>2,4%</strong>. Сколько из&nbsp;этого роста дал ИИ, мы не&nbsp;знаем.</p>
+          <button class="source" data-method="workData">Опрос RPS и статистика BLS · 2026</button>
+        </div>
+        <figure>
+          <canvas role="img" aria-label="С середины 2026 года доля рабочих часов с генеративным ИИ снизилась с 6,27 до 4,71%. Производительность в несельскохозяйственном бизнесе США выросла на 2,4% год к году в III квартале 2026."></canvas>
+          <figcaption>Опрос не учитывает автоматизацию, которую сотрудники не&nbsp;замечают.</figcaption>
+        </figure>
+      </section>
+      <section id="loop" class="scene" aria-labelledby="loopTitle" hidden>
+        <div class="copy">
+          <h2 id="loopTitle">ИИ уже помогает создавать&nbsp;ИИ</h2>
+          <p>В&nbsp;Anthropic результаты моделей на&nbsp;тестах стали расти <strong class="accent">в&nbsp;1,9&nbsp;раза быстрее</strong>. Исследователи METR связывают большую часть ускорения с&nbsp;помощью ИИ.</p>
+          <p>А&nbsp;в&nbsp;сравнении лучших публичных моделей разных компаний команда METR не&nbsp;обнаружила общего ускорения.</p>
+          <button class="source" data-method="research">Два исследования METR · ноябрь 2026</button>
+        </div>
+        <figure>
+          <canvas role="img" aria-label="Модель помогает исследователям проводить эксперименты. Их результаты идут в следующую модель. Ускорение темпа роста оценок на тестах Anthropic в 1,9 раза, 95-процентный интервал от 1,5 до 2,8."></canvas>
+          <figcaption>Часть данных Anthropic закрыта. Вклад ИИ оценили косвенно.</figcaption>
+        </figure>
+      </section>
+      <section id="check" class="scene" aria-labelledby="checkTitle" hidden>
+        <div class="copy">
+          <h2 id="checkTitle">Мы бы ошиблись почти втрое</h2>
+          <p>Вернёмся в&nbsp;июнь 2025-го. Год назад ИИ с&nbsp;вероятностью 80% решал задачи на&nbsp;две минуты. Теперь — на&nbsp;полчаса.</p>
+          <p>Ещё год в&nbsp;том же темпе дал&nbsp;бы <strong>почти 9&nbsp;часов</strong>. В&nbsp;тесте получили <strong class="accent">3&nbsp;часа 6&nbsp;минут</strong>.</p>
+          <button class="source" data-method="test">Как проверили расчёт</button>
+        </div>
+        <figure>
+          <canvas role="img" aria-label="Прогноз по темпу со второго квартала 2024 года по второй квартал 2025-го завысил последующий замер в 2,89 раза."></canvas>
+          <figcaption>Время эксперта на&nbsp;задачу, с&nbsp;которой ИИ справляется в&nbsp;80% случаев.</figcaption>
+        </figure>
+      </section>
+      <section id="zoom" class="scene" aria-labelledby="zoomTitle" hidden>
+        <div class="copy">
+          <h2 id="zoomTitle">Шесть кривых.<br> Одна шкала.</h2>
+          <p id="zoomBody">В&nbsp;конце 2024-го каждая линия начинается с&nbsp;единицы. Видно, во&nbsp;сколько раз с&nbsp;тех пор изменился каждый показатель.</p>
+          <button class="source" data-method="projection">Как устроена шкала</button>
+        </div>
+        <figure>
+          <canvas role="img" aria-label="Шесть графиков совмещаются относительно IV квартала 2024. Пунктир продлевает только сложность задач с порогом 80%. При прежнем темпе к концу 2027 года прошлый максимум занимает менее 7% высоты."></canvas>
+          <figcaption id="zoomNote">Для каждого ряда IV квартал 2024 года = 1</figcaption>
+        </figure>
+      </section>
+      <section id="future" class="scene" aria-labelledby="endTitle" hidden>
+        <div class="copy">
+          <h2 id="endTitle">Так мы уже<br> в&nbsp;этой точке?</h2>
+          <p><strong>Пока рано говорить о&nbsp;сингулярности.</strong> ИИ уже ускоряет собственную разработку. Но&nbsp;мы ещё не&nbsp;видим, чтобы этот эффект усиливался от&nbsp;поколения к&nbsp;поколению.</p>
+          <p class="prediction">Прогноз на&nbsp;2027-й — больше <strong>500&nbsp;млн</strong> публичных отправок кода на&nbsp;GitHub за&nbsp;II&nbsp;квартал и&nbsp;меньше <strong>10%</strong> рабочих часов с&nbsp;ИИ в&nbsp;США за&nbsp;IV&nbsp;квартал.</p>
+          <button class="source" data-method="bets">Как проверить прогноз</button>
+        </div>
+        <figure class="choices">
+          <div class="readout"><output id="result" aria-live="polite">≈ 48 ч</output><span>работы человека в задаче, которую<br>ИИ решит с вероятностью 80%</span></div>
+          <canvas role="img" aria-label="Сравнение сценариев сложности задачи в часах человека"></canvas>
+          <div id="options" role="group" aria-label="Скорость роста сложности задач">
+            <button data-speed="0" aria-pressed="false">Пауза</button>
+            <button data-speed="1" aria-pressed="false">Вдвое медленнее</button>
+            <button data-speed="2" aria-pressed="true">Тот же темп</button>
+          </div>
+          <figcaption id="caution">Сценарий выходит за пределы надёжности теста.</figcaption>
+        </figure>
+      </section>
+    </main>
+    <nav aria-label="Главы">
+      <button id="toggle" class="circle" aria-label="Смотреть" hidden><svg><use href="#play"/></svg></button>
+      <div class="counter"><span id="number">01</span><span class="slash">/</span><span>08</span></div>
+      <div id="track"></div>
+      <div class="arrows">
+        <button id="prev" class="circle" aria-label="Назад" disabled><svg><use href="#left"/></svg></button>
+        <button id="next" class="circle" aria-label="Далее"><svg><use href="#right"/></svg></button>
+      </div>
+    </nav>
+    <div class="sr" id="announcement" aria-live="polite"></div>
+    <noscript>Для анимации нужен JavaScript. <a href="https://github.com/cosmiksoul/singularity-2027">Материалы исследования</a></noscript>
+  </div>
+  <dialog id="method" aria-labelledby="methodTitle">
+    <div class="bar"><h2 id="methodTitle">Источники и методика</h2><button class="circle close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <article id="details"></article>
+  </dialog>
+  <dialog id="sharing" aria-labelledby="shareTitle">
+    <div class="bar"><h2 id="shareTitle">Поделиться</h2><button class="circle close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <div class="shareBody">
+      <img src="assets/share.jpg" width="1200" height="630" alt="Мы уже в точке сингулярности?" loading="lazy">
+      <button id="copyLink" class="primary"><svg><use href="#link"/></svg><span>Скопировать ссылку</span></button>
+      <input id="url" type="text" readonly aria-label="Ссылка на сайт" hidden>
+      <a id="telegram" target="_blank" rel="noopener noreferrer">Отправить в Telegram ↗</a>
+    </div>
+  </dialog>
+</body>
+</html>
