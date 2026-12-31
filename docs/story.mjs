@@ -1,27 +1,88 @@
 import {calculate,num} from './data.mjs'
 import {makeSky} from './sky.mjs'
+import {analyze} from './evidence.mjs'
 import {chart} from './charts.mjs'
 import {writeMethods} from './methods.mjs'
+import {wireBreakdown} from './notes.mjs'
 
 const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
-const scenes=all('main section')
-const headings=['Начало','Задачи ИИ','Деньги и код','Работа','Лаборатория','Проверка','Масштаб','Прогноз']
-const lengths=[0,15,15,14,17,13,21,0]
+const parts = [
+  ['Гипотеза',[
+    ['cover','Мы уже в точке сингулярности?', 'Начало'],
+    ['pulse','Мир после ChatGPT', '+26 пунктов'],
+    ['basket','Что осталось после пересчёта', '+13,7%']
+  ]],
+  ['Цена гонки',[
+    ['compute','Сколько нужно чипов', '19,7 млн H100'],
+    ['scale','Счёт Alphabet и правки на GitHub', '51 млрд $']
+  ]],
+  ['Что получили',[
+    ['task','С чем ИИ справляется сам', '3 ч при 80%'],
+    ['math','Гипотеза Эрдёша', '80 лет']
+  ]],
+  ['Чем рискуем',[
+    ['errors','Выдуманные дела в суде', '1 325 решений'],
+    ['breach','Когда ИИ выходит за рамки задания', 'Июль 2026']
+  ]],
+  ['Проверка',[
+    ['work','ИИ в рабочем дне', '23 минуты'],
+    ['loop','ИИ создаёт следующий ИИ', '×1,9'],
+    ['limit','Два вида роста', 'Модель роста'],
+    ['check','Прогноз задним числом', 'Промах в 2,9 раза']
+  ]],
+  ['Прогноз',[
+    ['forecast','Куда придёт индекс', '≈ 180 пунктов'],
+    ['zoom','Шесть кривых на одной шкале', '2024–2027'],
+    ['future','Так мы уже там?', 'Три сценария']
+  ]]
+]
+const menu=parts.flatMap(([,items])=>items)
+const scenes=menu.map(([id])=>document.getElementById(id))
+const lengths=[0,16,17,17,15,15,18,16,16,14,17,18,13,18,21,0]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const link=$('link[rel=canonical]').href
-const records=await fetch('./horizons.json').then(r=>r.json())
-const data=calculate(records)
+const [records,snapshot]=await Promise.all(['horizons','evidence'].map(name=>
+  fetch('./'+name+'.json').then(r=>r.json())))
+const data={...calculate(records), ...analyze(snapshot)}
 writeMethods($('#details'),data)
+wireBreakdown($('#mix'),data.groups)
 const sky=makeSky()
-const buttons=headings.map((title,i)=>{
-  const el=document.createElement('button')
-  el.type='button';el.className='tick';el.setAttribute('aria-label',(i+1)+'. '+title)
-  el.innerHTML='<i></i><span>'+title+'</span>'
-  el.addEventListener('click',()=>go(i))
-  $('#track').append(el)
-  return el
+const buttons=[], jumps=[]
+for(const [part,items] of parts){
+  const block=document.createElement('div')
+  block.className='part'
+  block.style.flex=items.length+' 1 0'
+  const name=document.createElement('span')
+  name.textContent=part
+  block.append(name)
+  $('#track').append(block)
+  const title=document.createElement('h3')
+  title.textContent=part
+  $('#contents').append(title)
+  for(const [id,title,value] of items){
+    const i=buttons.length
+    const el=document.createElement('button')
+    el.type='button';el.className='tick';el.setAttribute('aria-label',(i+1)+'. '+title)
+    el.title=title
+    el.innerHTML='<i></i>'
+    el.addEventListener('click',()=>go(i))
+    block.append(el)
+    buttons.push(el)
+    const jump=document.createElement('button')
+    jump.className='jump'
+    jump.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small><span>'+title+'</span><b>'+value+'</b>'
+    jump.addEventListener('click',()=>{$('#ledger').close();go(i)})
+    jumps.push(jump)
+    $('#contents').append(jump)
+  }
+}
+$('#chapters').addEventListener('click',()=>{
+  $('#ledger').showModal()
+  const pane=$('#contents')
+  pane.scrollTop=jumps[chapter].offsetTop-pane.offsetTop-pane.clientHeight*.38
 })
+$('#total').textContent=scenes.length
 let chapter=0,elapsed=0,auto=false,still=false,graph=null,frame=0,last,ambient=0
 let zoomStep=-1,preset=2,speed=1,toSpeed=1,fromSpeed=1,sliderTime=0
 const toggle=$('#toggle'), end=scenes.length-1
@@ -37,13 +98,18 @@ function updateButtons(){
   action(toggle,auto?'pause':'play',auto?'Пауза':chapter===end?'Смотреть сначала':'Продолжить показ')
   action($('#next'),chapter===end?'repeat':'right',chapter===end?'В начало':'Далее')
   $('#number').textContent=String(chapter+1).padStart(2,'0')
+  $('#position').textContent=$('#number').textContent+' / '+scenes.length
   buttons.forEach((b,i)=>{
+    jumps[i].classList.toggle('chosen',i===chapter)
+    if(i===chapter)jumps[i].setAttribute('aria-current','step')
+    else jumps[i].removeAttribute('aria-current')
     b.classList.toggle('now',i===chapter)
     b.classList.toggle('past',i<chapter)
     if(i===chapter)b.setAttribute('aria-current','step')
     else b.removeAttribute('aria-current')
     b.style.setProperty('--part',i<=chapter?1:0)
   })
+  all('.part').forEach(part=>part.classList.toggle('current',!!part.querySelector('.now')))
 }
 function go(i,play=false){
   if(i<0||i>end)return
@@ -53,7 +119,11 @@ function go(i,play=false){
   still=false;elapsed=0;last=undefined;zoomStep=-1
   scenes.forEach((el,k)=>el.hidden=i!==k)
   document.body.dataset.chapter=i
-  $('#announcement').textContent=(i+1)+' из 8. '+headings[i]
+  $('#announcement').textContent=(i+1)+' из '+scenes.length+'. '+menu[i][1]
+  if(location.hash || chapter) {
+    const hash=chapter?'#'+scenes[i].id:''
+    if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)
+  }
   graph=chapter?chart(scenes[chapter].querySelector('canvas'),data):null
   updateButtons()
   if(chapter===end)setPreset(preset,false)
@@ -94,8 +164,8 @@ function render(dt){
     speed=fromSpeed+(toSpeed-fromSpeed)*(sliderTime**2*(3-2*sliderTime))
   }
   const time=reduce.matches?lengths[chapter]:elapsed
-  if(chapter===6)zoomTextAt(time)
-  graph.draw(chapter,time,speed)
+  if(scenes[chapter].id==='zoom')zoomTextAt(time)
+  graph.draw(scenes[chapter].id,time,speed)
   if(auto||still)buttons[chapter].style.setProperty('--part',Math.max(.035,elapsed/lengths[chapter]))
 }
 function wake(){
@@ -166,10 +236,27 @@ function resize(){
 window.addEventListener('resize',resize)
 reduce.addEventListener('change',resize)
 document.fonts.ready.then(resize)
-all('[aria-controls="predictions"]').forEach(button=>button.addEventListener('click',()=>{
+function showPredictions(){
   $('#predictions').showModal()
   $('#predictions article').scrollTop=0
+}
+all('[aria-controls="predictions"]').forEach(button=>button.addEventListener('click',showPredictions))
+all('#bets a').forEach(a=>a.addEventListener('click',event=>{
+  event.preventDefault()
+  const heading=$(a.hash)
+  heading.tabIndex=-1
+  heading.focus({preventScroll:true})
+  heading.scrollIntoView({block:'start'})
 }))
+function updateBuild(){
+  const start=data.capacity[15].millions
+  const gain=data.capacity[19].millions-start
+  const value=$('#build').valueAsNumber
+  $('#complete').textContent=value+'%'
+  $('#capacity').textContent=num(start+gain*value/100,1)
+}
+$('#build').addEventListener('input',updateBuild)
+updateBuild()
 all('[data-method]').forEach(button=>button.addEventListener('click',()=>{
   const article=$('#details'),anchor=button.dataset.method
   $('#method').showModal()
@@ -204,6 +291,11 @@ $('#copyLink').addEventListener('click',async()=>{
   }
 })
 function openChapter(){
+  if(location.hash==='#predictions'){
+    go(end)
+    showPredictions()
+    return
+  }
   const index=scenes.findIndex(scene=>scene.id===location.hash.slice(1))
   go(index<0?0:index)
 }

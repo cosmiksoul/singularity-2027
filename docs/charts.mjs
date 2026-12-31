@@ -1,4 +1,5 @@
 import {palette, names, num, duration, growth, forecast, quarters} from './data.mjs'
+import {evidenceCharts} from './more-charts.mjs'
 
 const clamp = t=>Math.max(0,Math.min(1,t))
 const smooth = t=>clamp(t)**2*(3-2*clamp(t))
@@ -10,7 +11,7 @@ const ink='#fff9f3', muted='#b0b0bd',grid='#ffffff28'
 export function chart(canvas, data) {
   const c=canvas.getContext('2d')
   const [p80,p50,money,git,hours,out]=data.raw
-  let W,H,font
+  let W,H,font,extra
   function resize(){
     W=canvas.clientWidth;H=canvas.clientHeight
     const ratio=Math.min(2.5,devicePixelRatio)
@@ -18,6 +19,7 @@ export function chart(canvas, data) {
     c.scale(ratio,ratio)
     font=Math.max(W<300||H<205?11:12.5,Math.min(21, W*.026, H*.055))
     c.lineCap=c.lineJoin='round'
+    extra=evidenceCharts({W,H,font,c,text,path,dot,opacity,series,label,smooth,mix,ink,muted,grid},data)
   }
   function text(str,x,y,color=muted,size=font,align='left',weight=450,limit=W){
     c.fillStyle=color;c.font=weight+' '+size+'px Onest, sans-serif'
@@ -183,7 +185,7 @@ export function chart(canvas, data) {
     }
   }
   function combined(t,stage,speed=1) {
-    const end=stage===7
+    const end=stage==='future'
     const a=end?1:smooth((t-4.5)/2)
     const b=end?1:smooth((t-12.5)/4)
     const gridH=H/3,gridW=W/2
@@ -256,10 +258,11 @@ export function chart(canvas, data) {
     if(canvas.clientWidth!==W||canvas.clientHeight!==H)resize()
     if(!W||!H)return
     c.clearRect(0,0,W,H)
-    if(stage===1)horizon(t)
-    else if(stage===2||stage===3)paired(t,stage)
-    else if(stage===4)feedback(t)
-    else if(stage===5)check(t)
+    if(stage==='task')horizon(t)
+    else if(stage==='scale'||stage==='work')paired(t,stage==='scale'?2:3)
+    else if(stage==='loop')feedback(t)
+    else if(stage==='check')check(t)
+    else if(extra[stage])extra[stage](t)
     else combined(t,stage,speed)
   }
   resize()
