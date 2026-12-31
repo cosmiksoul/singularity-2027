@@ -1,0 +1,33 @@
+/* The six figures meet on a single, full-width stage. */
+#zoom{display:block;position:relative;isolation:isolate}
+#zoom .opening,#zoom .following{max-width:38em;margin-inline:auto}
+#zoom .opening{text-align:center}
+#zoom .following p:first-child{margin-top:0;font-size:1.28em;letter-spacing:-.028em;line-height:1.42;color:var(--white)}
+@media(prefers-reduced-motion:no-preference){
+  #zoom .following{transition:opacity .55s}
+  #zoom.waiting .following:not(:focus-within){opacity:0;pointer-events:none;transition:none}
+}
+#zoom figure{
+  --height:clamp(342px,65svh,790px);
+  margin:clamp(22px,4svh,48px) 0;
+  position:relative;top:auto;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:minmax(0,1fr) auto;
+  align-items:center;gap:clamp(10px,2svh,22px) 2em
+}
+#zoom figure::before{
+  inset:-12% 0 -4%;
+  background:radial-gradient(ellipse at 68% 43%,#663e2926,transparent 58%),
+             radial-gradient(ellipse at 40% 54%,#36385138,transparent 62%)
+}
+#zoom canvas{grid-column:1/-1}
+#zoom .replay{min-height:42px}
+@media(max-width:705px){
+  #zoom .opening{text-align:left}
+  #zoom figure{
+    --height:clamp(390px,63svh,660px);
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto auto;
+    gap:.4em
+  }
+}

@@ -1,5 +1,6 @@
-import {palette, names, num, duration, growth, forecast, quarters} from './data.mjs'
-import {evidenceCharts} from './more-charts.mjs'
+import {palette, num, duration, growth, forecast, quarters} from './data.mjs'
+import {drawZoom} from './zoom.mjs'
+import {evidenceCharts} from './more-charts.mjs?v=4'
 
 const clamp = t=>Math.max(0,Math.min(1,t))
 const smooth = t=>clamp(t)**2*(3-2*clamp(t))
@@ -185,74 +186,28 @@ export function chart(canvas, data) {
     }
   }
   function combined(t,stage,speed=1) {
-    const end=stage==='future'
-    const a=end?1:smooth((t-4.5)/2)
-    const b=end?1:smooth((t-12.5)/4)
-    const gridH=H/3,gridW=W/2
-    const x0=font*(end?2.45:3.1), x1=W-font*1.45
-    const base=H-font*1.95,top=font*(end ? .93 : 3.55)
-    const maxX=mix(8,12,b)
-    const latest=p80.at(-1), origin=p80[0]
-    const endValue=forecast(latest,data.factor,1.5,speed)
+    if(stage==='zoom')return drawZoom(t,data,{W,H,font,text,path,series,dot,opacity,smooth,mix,ink,muted,grid})
     // Keep an identical hours axis when switching the three presets.
-    const ceiling=end?52:30*(430/30)**b
-    const x=i=>mix(x0,x1,i/maxX)
-    const y=v=>base-(base-top)*(end?v*origin/60:v)/ceiling
-    if(a>.01)opacity(a,()=>{
-      const ticks=end?[0,16,32,48]:[0,1,2,3].map(i=>i*ceiling/3)
-      ticks.forEach((v,i)=>{
-        const yy=base-(base-top)*v/ceiling
-        path([[x0,yy],[x1,yy]],grid,1,i?[3,6]:[])
-        text(num(v,0)+(end?' ч':'×'),0,yy,muted,font*.86)
-      })
-      for(let i=0;i<=12;i+=4){
-        if(i>maxX)continue
-        opacity(i===12?b:1,()=>text(String(2024+i/4),x(i),H-font*.62,muted,font*.96,'center'))
-      }
-      if(!end){
-        opacity(1-b,()=>{
-          label(0,font,peach,'Задачи при 80% успеха',font*.94)
-          label(W*.54,font,blue,'При 50% успеха',font*.94)
-        })
-        opacity(b,()=>{
-          label(0,font,peach,'Наблюдения')
-          path([[W*.46,font],[W*.46+22,font]],peach,2.5,[4,4])
-          text('Сценарий · 80%',W*.46+30,font,ink)
-        })
-      }
-    })
-    for(let j=5;j>=0;j--){
-      if(end&&j!==0)continue
-      const color=palette[j], row=data.relative[j]
-      const tinyX=(j%2)*gridW+font*.42, tinyY=Math.floor(j/2)*gridH
-      const tinyBase=tinyY+gridH-font, tinyTop=tinyY+font*2.5
-      const maxV=Math.max(...row)*1.08
-      const p=end?1:smooth((t-.18*j)/1.8)
-      const points=row.map((v,i)=>[
-        mix(tinyX+(gridW-font*1.8)*i/8,x(i),a),
-        mix(tinyBase-(tinyBase-tinyTop)*v/maxV,y(v),a)
-      ])
-      opacity(1-a,()=>{
-        text(names[j],tinyX,tinyY+font,color,font*1.02,'left',520)
-        path([[tinyX,tinyBase],[tinyX+gridW-font*1.8,tinyBase]],grid)
-      })
-      if(p>0)series(points,color,p,{width:j===0?2.65:2.05,end:j===0||b<.9,nodes:end})
+    const x0=font*2.45,x1=W-font*1.45
+    const base=H-font*1.95,top=font*.93, origin=p80[0]
+    const x=i=>mix(x0,x1,i/12)
+    const y=v=>base-(base-top)*(v*origin/60)/52
+    for(const v of [0,16,32,48]){
+      const yy=base-(base-top)*v/52
+      path([[x0,yy],[x1,yy]],grid,1,v?[3,6]:[])
+      text(num(v,0)+' ч',0,yy,muted,font*.86)
     }
-    if(b>.005){
-      const n=96
-      const future=Array.from({length:n+1},(_,i)=>[x(6+6*i/n),y(forecast(latest,data.factor,1.5*i/n,speed)/origin)])
-      c.save()
-      c.beginPath();c.rect(x0,top-5,x1-x0+10,base-top+10);c.clip()
-      // Reveal only as much of the projection as the expanding scale can hold.
-      series(future,peach,b,{dash:true,base,width:2.4})
-      c.restore()
-      if(!end)opacity((b-.85)/.15,()=>text('≈ '+num(endValue/60,0)+' ч',x1-13,top+font*1.14,peach,font*1.4,'right',570))
-      if(end){
-        const border=y(16*60/origin)
-        c.fillStyle='#ffffff06';c.fillRect(x0,top,x1-x0,border-top)
-        if(H>158)text('Предел теста',x0+5,border-font*.82,muted,font*.9)
-      }
-    }
+    for(const i of [0,4,8,12])text(String(2024+i/4),x(i),H-font*.62,muted,font*.96,'center')
+    series(data.relative[0].map((v,i)=>[x(i),y(v)]),peach,1,{width:2.65,nodes:true})
+    const n=96
+    const future=Array.from({length:n+1},(_,i)=>[x(6+6*i/n),y(forecast(p80.at(-1),data.factor,1.5*i/n,speed)/origin)])
+    c.save()
+    c.beginPath();c.rect(x0,top-5,x1-x0+10,base-top+10);c.clip()
+    series(future,peach,1,{dash:true,base,width:2.4})
+    c.restore()
+    const border=y(16*60/origin)
+    c.fillStyle='#ffffff06';c.fillRect(x0,top,x1-x0,border-top)
+    if(H>158)text('Предел теста',x0+5,border-font*.82,muted,font*.9)
   }
   function draw(stage,t,speed) {
     if(canvas.clientWidth!==W||canvas.clientHeight!==H)resize()

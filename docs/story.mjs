@@ -1,7 +1,8 @@
 import {calculate,num} from './data.mjs'
 import {makeSky} from './sky.mjs'
 import {analyze} from './evidence.mjs'
-import {chart} from './charts.mjs'
+import {chart} from './charts.mjs?v=4'
+import {wireReveals} from './reveals.mjs'
 import {writeMethods} from './methods.mjs'
 import {wireBreakdown} from './notes.mjs'
 
@@ -70,10 +71,18 @@ updateProgress()
 let frame=0,last,ambient=0,speed=1,toSpeed=1,fromSpeed=1,sliderTime=1
 const charts=new Map()
 const visible=new Set()
+const zoomFigure=$('#zoom figure')
+const zoomStart=.72
 for(const figure of all('.passage figure')){
   const id=figure.parentElement.id
   charts.set(figure,{id,time:0,duration:id==='zoom'?17:9,dirty:true,
     graph:null,canvas:figure.querySelector('canvas')})
+}
+const zoom=charts.get(zoomFigure)
+const zoomSection=$('#zoom')
+zoomSection.classList.toggle('waiting',!reduce.matches)
+zoom.onFrame=()=>{
+  if(zoom.time>=zoom.duration)zoomSection.classList.remove('waiting')
 }
 function wake(){
   if(!frame&&!document.hidden&&!$('dialog[open]'))frame=requestAnimationFrame(tick)
@@ -99,29 +108,43 @@ function tick(timestamp){
       row.dirty=true
       if(sliderTime<1)playing=true
     }
-    if(!row.dirty&&row.time>=row.duration)continue
-    row.time=Math.min(row.duration,row.time+dt*(row.id==='zoom'?1.5:2))
-    row.graph.draw(row.id,row.time,speed)
+    // Draw the six small charts as soon as they enter the viewport.
+    // Wait for the full scene to come into view before merging them.
+    const advance=row.time<row.duration&&(row!==zoom||row.started)
+    if(!row.dirty&&!advance)continue
+    if(advance)row.time=Math.min(row.duration,row.time+dt*(row===zoom?1.5:2))
+    if(row.dirty||row.time>=0){
+      row.onFrame?.()
+      row.graph.draw(row.id,row.time,speed)
+    }
     row.dirty=false
-    if(row.time<row.duration)playing=true
+    if(advance&&row.time<row.duration)playing=true
   }
   last=playing?timestamp:undefined
   if(playing)wake()
 }
 const watching=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting,intersectionRatio} of entries){
+  for(const {target,isIntersecting,intersectionRatio,boundingClientRect} of entries){
+    if(target===zoomFigure){
+      if(intersectionRatio>=zoomStart||boundingClientRect.height*zoomStart>innerHeight)zoom.started=true
+      // Skipping ahead never makes the reader wait for the reveal.
+      if(boundingClientRect.top<0&&intersectionRatio<zoomStart)zoomSection.classList.remove('waiting')
+    }
     if(isIntersecting && (target.id==='cover'||intersectionRatio>=.12)){
       visible.add(target)
       if(charts.has(target))charts.get(target).dirty=true
     }else visible.delete(target)
   }
   wake()
-},{threshold:[0,.12]})
+},{threshold:[0,.12,zoomStart]})
+wireReveals(charts,wake)
 watching.observe($('#cover'))
 for(const figure of charts.keys())watching.observe(figure)
 $('.replay').addEventListener('click',()=>{
-  const row=charts.get($('#zoom figure'))
-  row.time=0; row.replay=true; row.dirty=true
+  const box=zoomFigure.getBoundingClientRect()
+  if(box.top<header.offsetHeight||box.bottom>innerHeight)zoomFigure.scrollIntoView({block:'center'})
+  zoom.time=0; zoom.replay=true; zoom.started=true; zoom.dirty=true
+  zoomSection.classList.add('waiting')
   wake()
 })
 function resize(){

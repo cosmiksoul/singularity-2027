@@ -127,8 +127,21 @@ def check_page(p, w, h):
         }""",arg=name)
         assert figure.evaluate("""e=>e.scrollWidth<=e.clientWidth+1 &&
             e.getBoundingClientRect().bottom<=innerHeight+1"""),(name,w,figure.bounding_box())
-        if name in ['pulse','basket','loop','compute','math','errors','breach','limit','forecast','future','zoom']:
+        if name in ['pulse','basket','loop','compute','math','errors','breach','limit','work','check','forecast','future','zoom']:
             snap(name)
+        if name in ('math','check'):
+            toggle=p.locator('#solveMath' if name=='math' else '#showActual')
+            answer=p.locator('#'+toggle.get_attribute('aria-controls'))
+            canvas=figure.locator('canvas')
+            assert toggle.get_attribute('aria-expanded')=='false' and not answer.is_visible()
+            canvas.evaluate('e=>window.beforeReveal=e.toDataURL()')
+            toggle.press('Enter')
+            assert toggle.get_attribute('aria-expanded')=='true' and answer.is_visible()
+            p.wait_for_function('s=>document.querySelector(s).toDataURL()!==window.beforeReveal',arg='#'+name+' canvas')
+            snap(name+'-answer')
+            toggle.press('Space')
+            assert toggle.get_attribute('aria-expanded')=='false' and not answer.is_visible()
+            p.wait_for_function('s=>document.querySelector(s).toDataURL()===window.beforeReveal',arg='#'+name+' canvas')
         button=passage.locator('[data-method]')
         if w in [390,943] and button.count():
             key=button.get_attribute('data-method')
@@ -200,14 +213,21 @@ def check_assets(p):
 def animation(browser):
     p=open_page(browser,943,880)
     p.emulate_media(reduced_motion='no-preference')
-    p.goto(base+'#zoom',wait_until='networkidle')
+    p.goto(base+'#math',wait_until='networkidle')
+    assert p.locator('#mathHint').is_visible()
+    p.wait_for_selector('#mathAnswer',state='visible')
+    p.locator('#zoom figure').evaluate("e=>scrollBy(0,e.getBoundingClientRect().top-innerHeight+e.clientHeight*.3)")
     canvas=p.locator('#zoom canvas')
-    p.locator('.replay').click()
+    p.wait_for_function("document.querySelector('#zoom canvas').width>300")
+    frame=canvas.evaluate('e=>e.toDataURL()')
+    p.wait_for_timeout(500)
+    assert canvas.evaluate('e=>e.toDataURL()')==frame
+    p.locator('#zoom figure').evaluate("e=>e.scrollIntoView({block:'center'})")
     start=p.evaluate('scrollY')
     frame=canvas.evaluate('e=>e.toDataURL()')
     p.wait_for_timeout(650)
     assert canvas.evaluate('e=>e.toDataURL()')!=frame
-    p.wait_for_timeout(11600)
+    p.wait_for_selector('#zoom:not(.waiting)',timeout=20000)
     assert p.evaluate('scrollY')==start
     end=canvas.evaluate('e=>e.toDataURL()')
     p.locator('.replay').click()
@@ -231,6 +251,5 @@ if __name__=='__main__':
                 check_assets(page)
             check_page(page,width,height)
             page.close()
-        if not live:
-            animation(browser)
+        animation(browser)
         browser.close()

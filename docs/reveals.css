@@ -1,0 +1,27 @@
+#math .following{display:grid;grid-template-columns:minmax(0,1fr)}
+#mathHint,#mathAnswer{grid-area:1/1}
+#mathHint:not([hidden]) ~ #mathAnswer{visibility:hidden}
+
+#math figure,#check figure{grid-template-rows:minmax(0,1fr) auto auto;gap:.7em}
+/* Expanding the answer changes the height of the text column. Keep
+   the plot and its button at the same coordinates on both clicks. */
+#check figure{position:relative;top:auto}
+#solveMath,#showActual{
+  display:inline-flex;align-items:center;justify-self:start;gap:.75em;
+  min-height:44px;padding:.6em 1.15em;border:1px solid #ffb48173;border-radius:4em;
+  background:#ffb48110;color:var(--sand);font-weight:550;font-size:clamp(14px,1.15vw,17px);
+  letter-spacing:-.012em;line-height:1.28
+}
+#solveMath:before,#showActual:before{content:"";flex:none}
+#solveMath:before{width:.68em;height:.68em;border:1.5px solid;transform:rotate(45deg)}
+#showActual:before{
+  width:1.32em;height:.72em;
+  background:radial-gradient(circle at 75% 50%,currentColor 3px,transparent 3.5px),
+             linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat
+}
+@media (hover:hover){
+  #solveMath:hover,#showActual:hover{border-color:var(--sand);background:#ffb48120}
+}
+@media (scripting:none){
+  #check figure,#math figure{display:none}
+}

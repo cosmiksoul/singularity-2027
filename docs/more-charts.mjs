@@ -112,16 +112,20 @@ export function evidenceCharts(ctx,data) {
   }
 
   function math(t){
-    const size=Math.min(W*.25,(H-4.3*f)*.91)
+    const split=smooth(t/1.35)
+    const size=Math.min(W*mix(.4,.25,split),(H-4.3*f)*.91)
     const mid=H*.49
-    const k=smooth((t-1.6)/3.3)
+    const k=smooth((t-1.15)/2.05)
     const spin=mix(Math.PI/2,Math.PI/3,k)
     for(const j of [0,1]){
+      if(j&&split===0)continue
+      c.save()
+      if(j)c.globalAlpha=split
       const phi=j?spin:Math.PI/2, color=j?peach:blue
-      const cx=W*(j?.724:.234), dx=size*Math.cos(phi)/2, dy=size*Math.sin(phi)/2
+      const cx=W*mix(.5,j?.724:.234,split), dx=size*Math.cos(phi)/2, dy=size*Math.sin(phi)/2
       const pts=[[-size/2-dx,dy],[size/2-dx,dy],[size/2+dx,-dy],[-size/2+dx,-dy]].map(([x,y])=>[x+cx,y+mid])
       c.save()
-      c.beginPath();c.rect(j?W*.49:0,f*1.9,W*.51,H-f*4);c.clip()
+      c.beginPath();c.rect(j?W*.49:0,f*1.9,W*(j?.51:1-.51*split),H-f*4);c.clip()
       // Compass arcs through the neighbours of each point.
       for (const [px,py] of pts){
         c.beginPath();c.arc(px,py,size,0,tau)
@@ -131,16 +135,16 @@ export function evidenceCharts(ctx,data) {
       glow.addColorStop(0,color+'30');glow.addColorStop(1,color+'00')
       c.fillStyle=glow;c.fillRect(cx-size,mid-size,size*2,size*2)
       c.restore()
-      const progress=smooth(t/1.48)
-      series([...pts,pts[0]],color,progress,{end:false,width:2})
+      series([...pts,pts[0]],color,1,{end:false,width:2})
       if(j){
-        if(k<1)path([pts[1],pts[3]],'#eeeb',1,[4,5])
-        else series([pts[1],pts[3]],gold,smooth((t-4.9)/.6),{end:false,width:2.5})
+        if(k>0&&k<1)path([pts[1],pts[3]],'#eeeb',1,[4,5])
+        if(k>=1)series([pts[1],pts[3]],gold,smooth((t-3.2)/.7),{end:false,width:2.5})
       }
       for(const pt of pts)dot(...pt,color,Math.max(3.2,f*.38))
-      text(j?'Ромб':'Квадрат',cx,f,muted,f,'center')
+      if(!j||k>0)text(j?'Ромб':'Квадрат',cx,f,muted,f,'center')
       const five=j&&k>=1
       text(five?'5 пар':'4 пары',cx,H-1.07*f,color,1.55*f,'center',550)
+      c.restore()
     }
   }
 
