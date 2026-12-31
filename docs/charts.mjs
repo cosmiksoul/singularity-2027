@@ -91,10 +91,10 @@ export function chart(canvas, data) {
   function paired(t,pair) {
     const gap=Math.min(H*.12,font*4)
     const rows=pair===2?
-      [[money,purple,'Капитальные затраты Alphabet',v=>num(v/1000)+' млрд $'],
+      [[money,purple,'Вложения Alphabet',v=>num(v/1000)+' млрд $'],
        [git,gold,'Отправки кода на GitHub',v=>num(v/1e6,0)+' млн']]:
-      [[hours,mint,'Рабочие часы с ИИ в США',v=>num(v)+'%'],
-       [out,violet,'Выпуск за час в США',v=>num(v)]]
+      [[hours,mint,'Доля часов с ИИ в США',v=>num(v)+'%'],
+       [out,violet,'Выпуск за час в США, индекс',v=>num(v)]]
     rows.forEach(([values,color,title,format],j)=>{
       const height=(H-gap)*.5,top=j*(height+gap),base=top+height-font*1.78
       const start=top+font*2.9,first=values.length-5,last=values.length-1
@@ -183,8 +183,8 @@ export function chart(canvas, data) {
   }
   function combined(t,stage,speed=1) {
     const end=stage===7
-    const a=end?1:smooth((t-3.5)/2)
-    const b=end?1:smooth((t-8)/4)
+    const a=end?1:smooth((t-4.5)/2)
+    const b=end?1:smooth((t-12.5)/4)
     const gridH=H/3,gridW=W/2
     const x0=font*(end?2.45:3.1), x1=W-font*1.45
     const base=H-font*1.95,top=font*(end ? .93 : 3.55)

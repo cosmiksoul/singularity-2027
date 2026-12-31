@@ -109,6 +109,9 @@ strong{font-weight:540;color:var(--white)}
 .accent{color:var(--sand)}
 .source{color:var(--faint);font-size:clamp(13px,1vw,19px);gap:.56em;margin-top:1.5em;letter-spacing:-.012em;padding:7px 0;text-align:left}
 .source:after{content:"";width:.44em;height:.44em;transform:rotate(-45deg);border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+[aria-controls="predictions"]{color:var(--sand);font-weight:530;font-size:clamp(14px,1.12vw,20px)}
+[aria-controls="predictions"]:hover{text-decoration:underline;text-underline-offset:.2em}
+#predictions h3{color:var(--sand)}
 figure{min-width:0;min-height:0;height:min(56vh,39vw);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1.3em}
 figure canvas{height:100%;width:100%;min-height:0;min-width:0;display:block}
 figcaption{font-size:clamp(13px,1.04vw,20px);color:var(--faint);line-height:1.4;text-wrap:pretty;letter-spacing:-.012em}
@@ -116,7 +119,7 @@ figcaption{font-size:clamp(13px,1.04vw,20px);color:var(--faint);line-height:1.4;
 .choices{grid-template-rows:auto minmax(0,1fr) auto auto;gap:1em;height:min(64vh,42vw)}
 .readout{gap:1.4em}
 .readout output{font-size:clamp(30px,min(3.35vw,6vh),72px);line-height:1.12;letter-spacing:-.055em;color:var(--sand);font-weight:530;white-space:nowrap}
-.readout span{font-size:clamp(13px,1.08vw,21px);line-height:1.3;color:#cccbd4;letter-spacing:-.015em}
+.readout span{font-size:clamp(13px,1.08vw,21px);line-height:1.3;color:#cccbd4;letter-spacing:-.015em;max-width:29em}
 #options{display:flex;gap:6px;border-radius:2.5em;padding:4px;background:#ffffff0b;border:1px solid var(--line);font-size:clamp(13px,1.1vw,21px)}
 #options button{border-radius:2em;padding:.8em .54em;flex:auto;color:#d4d3db;font-weight:480;letter-spacing:-.02em}
 #options [aria-pressed=true]{color:#241611;background:var(--sand)}
@@ -237,6 +240,17 @@ td,th{padding:.52em 0;border-bottom:1px solid var(--line)}
   #options{font-size:11px;padding:2px;gap:1px}
   #options button{padding:.5em .2em}
   #caution{min-height:1em}
+}
+@media (max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5){
+  #future .copy p{margin-top:.64em}
+  #future .copy .source{min-height:36px;margin-top:.18em}
+}
+@media (max-height:750px) and (orientation:portrait){
+  #future{padding-top:1.55vh;gap:.55vh}
+  #future .choices{gap:.9vh}
+  #future .copy p{font-size:13.5px;line-height:1.32}
+  #future h2{font-size:clamp(26px,7vw,34px)}
+  #future .copy .source{min-height:31px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}

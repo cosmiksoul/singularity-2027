@@ -6,8 +6,8 @@ import {writeMethods} from './methods.mjs'
 const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
 const scenes=all('main section')
-const headings=['Начало','Задачи ИИ','Деньги и код','Работа','Саморазгон','Проверка','Масштаб','Прогноз']
-const lengths=[0,12,11,11,12,11,15,0]
+const headings=['Начало','Задачи ИИ','Деньги и код','Работа','Лаборатория','Проверка','Масштаб','Прогноз']
+const lengths=[0,15,15,14,17,13,21,0]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const link=$('link[rel=canonical]').href
 const records=await fetch('./horizons.json').then(r=>r.json())
@@ -69,19 +69,19 @@ function play(){
   updateButtons();wake()
 }
 const zoomText=[
- ['Сведём графики вместе','Пусть в конце 2024 года каждая линия начинается с единицы. Во сколько раз с тех пор изменился каждый показатель?','Пока у каждого графика своя шкала.'],
- ['Быстрее всего растёт сложность задач','При 80% успеха она выросла в 26 раз. Число отправок кода за тот же период — в 2,4 раза.','Для каждого ряда IV квартал 2024 года = 1'],
- ['А если это только начало?','За последний год наблюдений сложность задач выросла в 6,2 раза. Сохраним этот темп до конца 2027-го. Вся история займёт меньше 7% высоты.','Пунктир — сценарий. Он выходит за пределы надёжности теста.']
+ ['Как сравнить часы и доллары?','Примем уровень конца 2024 года за единицу. Если линия дошла до двух, показатель удвоился.','Сейчас у каждого графика своя шкала. Сведём их вместе.'],
+ ['От семи минут до трёх часов','За полтора года ИИ перешёл к задачам, на которые человеку нужно в 26 раз больше времени. За тот же срок код на GitHub стали публиковать в 2,4 раза чаще.','Оранжевая линия — задачи, с которыми ИИ справляется в четырёх случаях из пяти.'],
+ ['А если мы ещё в самом начале?','Продлим оранжевую линию до конца 2027 года. При прежнем темпе получится задача на шесть рабочих дней. Посмотрите, как близко к нулю оказалась сегодняшняя вершина.','Пунктир — сценарий, в котором сложность задач растёт в 6,2 раза за год.']
 ]
 function zoomTextAt(t){
-  const step=t<4.6?0:t<8.5?1:2
+  const step=t<5.8?0:t<13?1:2
   if(zoomStep!==step){
-    $('#zoomTitle').innerHTML=zoomText[step][0]
+    $('#zoomTitle').textContent=zoomText[step][0]
     $('#zoomBody').textContent=zoomText[step][1]
     $('#zoomNote').textContent=zoomText[step][2]
     zoomStep=step
   }
-  $('#zoom .copy').classList.toggle('changing',!reduce.matches&&((t>4.25&&t<4.63)||(t>8.15&&t<8.53)))
+  $('#zoom .copy').classList.toggle('changing',!reduce.matches&&((t>5.45&&t<5.83)||(t>12.65&&t<13.03)))
 }
 function render(dt){
   if(chapter===0){
@@ -117,9 +117,9 @@ function setPreset(which,animate=true){
   last=undefined
   $('#result').textContent='≈ '+num(data.scenarios[which]/60,0)+' ч'
   $('#caution').textContent=[
-    'Конец 2027-го. Сложность задачи остаётся на уровне II квартала 2026 года.',
-    'Конец 2027-го. Время удвоения растёт с 4,6 до 9,1 месяца.',
-    'Сценарий на конец 2027-го. Выше 16 часов тест уже ненадёжен.'
+    'Конец 2027-го. ИИ решает задачи той же сложности, что и весной 2026-го.',
+    'К концу 2027-го — полтора рабочих дня. Темп роста вдвое ниже прежнего.',
+    'К концу 2027-го — шесть рабочих дней. Выше 16 часов тест уже ненадёжен.'
   ][which]
   all('#options button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===which)))
   wake()
@@ -166,6 +166,10 @@ function resize(){
 window.addEventListener('resize',resize)
 reduce.addEventListener('change',resize)
 document.fonts.ready.then(resize)
+all('[aria-controls="predictions"]').forEach(button=>button.addEventListener('click',()=>{
+  $('#predictions').showModal()
+  $('#predictions article').scrollTop=0
+}))
 all('[data-method]').forEach(button=>button.addEventListener('click',()=>{
   const article=$('#details'),anchor=button.dataset.method
   $('#method').showModal()
